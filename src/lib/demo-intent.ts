@@ -1,6 +1,6 @@
 import type { Route } from "next";
 
-export type DemoIntent = "sis" | "pilot-pricing" | "site-offer" | "operator-scope";
+export type DemoIntent = "sis" | "handover" | "pilot-pricing" | "site-offer" | "operator-scope";
 
 type DemoIntentContent = {
   interest: string;
@@ -9,6 +9,7 @@ type DemoIntentContent = {
 
 const intentContent: Record<"de" | "en", Record<DemoIntent, DemoIntentContent>> = {
   de: {
+    handover: { interest: "Übergabe und fachliche Prüfung", heading: "Ihre Schichtübergabe mit Quinn ansehen." },
     sis: {
       interest: "Pflegeaufnahme und SIS",
       heading: "SIS-Demo direkt mit dem Gründer klären."
@@ -27,6 +28,7 @@ const intentContent: Record<"de" | "en", Record<DemoIntent, DemoIntentContent>> 
     }
   },
   en: {
+    handover: { interest: "Handoff and professional review", heading: "Explore your handover workflow with Quinn." },
     sis: {
       interest: "Care intake and SIS",
       heading: "Discuss your SIS demo directly with the founder."

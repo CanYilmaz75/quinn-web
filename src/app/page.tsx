@@ -5,7 +5,7 @@ import { EqualPillarLanding } from "@/components/marketing/equal-pillar-landing"
 export const metadata: Metadata = {
   alternates: buildSeoAlternates("/"),
   title: "Quinn | KI-Dokumentation für Pflege und Medizin",
-  description: "Gespräche und Notizen in prüfbare Dokumentationsentwürfe verwandeln. Für Pflege und Medizin – mit fachlicher Prüfung und manueller Übernahme ins bestehende System."
+  description: "Mehrsprachig erfassen, auf Deutsch dokumentieren: Quinn unterstützt Pflege und Medizin mit strukturierten Entwürfen, fachlicher Prüfung und manueller Übernahme."
 };
 
 export default function HomePage() {

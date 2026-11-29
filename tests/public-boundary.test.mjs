@@ -298,7 +298,7 @@ test("P2 SEO, language and funnel measurement are complete", () => {
   assert.doesNotMatch(homepage, /Dokumentationslayer|Review-Status|Dokumentationsreview|Live Review/);
 
   const seoPairs = [...publicSite.matchAll(/\["(\/[^"\n]*|\/)", "(\/en[^"\n]*)"\]/g)].map((match) => [match[1], match[2]]);
-  assert.equal(seoPairs.length, 23);
+  assert.equal(seoPairs.length, 24);
   for (const pair of seoPairs) {
     for (const slug of pair) {
       const pageFile = slug === "/" ? "src/app/page.tsx" : `src/app${slug}/page.tsx`;
@@ -333,9 +333,11 @@ test("adversarial UX tickets keep mobile conversion routes clear and contextual"
   assert.match(header, /Prüfung & Qualität/);
   assert.doesNotMatch(header, /Review & Qualität/);
 
-  assert.match(demoPages, /grid-cols-1/);
-  assert.match(demoPages, /className="contents lg:block/);
-  assert.match(demoPages, /order-2 min-w-0/);
+  assert.match(demoPages, /quinn-demo-layout/);
+  assert.match(demoPages, /quinn-demo-form-region/);
+  const demoStyles = read("src/app/demo.css");
+  assert.match(demoStyles, /grid-template-areas: "intro" "form" "details"/);
+  assert.match(demoStyles, /grid-template-columns: minmax\(0, 1fr\)/);
   assert.match(demoForms, /initialInterest/);
   assert.match(demoForms, /\* Pflichtfelder|\* Required fields/);
   assert.match(demoIntent, /pilot-pricing/);
@@ -357,7 +359,7 @@ test("adversarial UX tickets keep mobile conversion routes clear and contextual"
 
 test("post-fix UX review keeps mobile navigation explicit and German conversion copy plain", () => {
   const header = read("src/components/layout/site-header.tsx");
-  const sisPage = read("src/app/anwendungen/sis-aufnahme/page.tsx");
+  const sisPage = read("src/app/anwendungen/sis-aufnahme/page.tsx") + read("src/components/marketing/care-use-case.tsx");
   const seoLanding = read("src/components/marketing/seo-landing-page.tsx");
   const publicSite = read("src/content/public-site.ts");
   const pricingDe = read("src/app/preise/page.tsx");
@@ -382,11 +384,11 @@ test("post-fix UX review keeps mobile navigation explicit and German conversion 
 
   assert.match(pricingDe, /Kein öffentlicher Listenpreis:[\s\S]*Preisgespräch anfragen/);
   assert.match(pricingDe, /href="\/demo-buchen\?intent=pilot-pricing"/);
-  assert.match(pricingDe, /quinn-container py-12 text-center sm:py-28/);
+  assert.match(pricingDe, /quinn-container py-12 sm:py-28/);
   assert.match(pricingDe, /grid min-w-0 grid-cols-1 gap-6/);
   assert.match(pricingEn, /No public list price:[\s\S]*Request pricing conversation/);
   assert.match(pricingEn, /href="\/en\/book-demo\?intent=pilot-pricing"/);
-  assert.match(pricingEn, /quinn-container py-12 text-center sm:py-28/);
+  assert.match(pricingEn, /quinn-container py-12 sm:py-28/);
   assert.match(pricingEn, /grid min-w-0 grid-cols-1 gap-6/);
 
   assert.match(demoDe, /Welchen Ablauf möchten Sie ansehen\?/);
@@ -427,7 +429,7 @@ test("sitemap explicitly covers every public page route", () => {
       return relative || "/";
     });
 
-  assert.equal(routes.length, 48);
+  assert.equal(routes.length, 50);
   for (const route of routes) {
     assert.equal(sitemap.includes(`"${route}"`), true, `${route} fehlt in der Sitemap`);
   }

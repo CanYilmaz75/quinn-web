@@ -9,6 +9,8 @@ import { PublicStructuredData } from "@/components/marketing/public-structured-d
 import { NewsletterSignup } from "@/components/newsletter/newsletter-signup";
 import { siteUrl } from "@/content/public-site";
 import "@/app/globals.css";
+import "@/app/editorial.css";
+import "@/app/demo.css";
 
 const defaultDescription = "Quinn unterstützt Pflege- und Gesundheitsteams dabei, Gespräche und Notizen in strukturierte, prüfbare Dokumentationsentwürfe zu überführen.";
 

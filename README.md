@@ -33,13 +33,14 @@ Login und Marketing-Proxy sind bewusst auf `https://app.quinnhealth.de` festgele
 
 Die öffentlichen DE/EN-Oberflächen aus `quinn-web-staging` werden selektiv übernommen. Produktion läuft im Vercel-Projekt `quinn-pws`, Git-Branch `quinn-web/main`, unter `https://quinnhealth.de`.
 
+- Die vollständige öffentliche Präsentation umfasst das gemeinsame Editorial-System, alle DE/EN-Unterseiten, fokussierte Demo-Seiten und integrierte SIS-/Schichtübergabe-Anwendungsseiten. Interne Staging-Konfiguration, Datenschutz-Testbanner und synthetische Formverträge werden nicht übernommen.
 - Pflege und Medizin sind gleichwertige Einstiege; Produktübersicht und Prüfung/Qualität haben eigene Sprachpaare.
 - Demo-Bereich bleibt editierbar. Da die App noch kein separates Segmentfeld persistiert, wird eine gewählte Zielgruppe zusätzlich im vorhandenen `interest`-Feld gespeichert; allgemeine Anfragen bleiben ohne Vorwahl.
 - Echte Demo-/Newsletter-Anfragen gehen über den bestehenden App-Proxy. Keine Staging-Receipts, Blob-Storage oder synthetische E-Mail-Beschränkung in Produktion.
 - Canonicals, vollständige Sitemap, Robots, Login und consent-gated Vercel Analytics bleiben Produktionsfunktionen. Staging bleibt separat geschützt und nicht indexierbar.
 - Vorherige Produktions-SHAs bleiben als Git-Rollback verfügbar. Nach Push Deployment-SHA, Live-Routen, Form-Persistenz und QA-Cleanup verifizieren.
 
-Verfügbare Sicherheitspatches wurden aktualisiert. Der ungepatchte `braces`-Befund betrifft derzeit die Entwicklungs-/Build-Abhängigkeiten; `npm audit --omit=dev --audit-level=high` ist separat von der vollständigen CI-Audit-Schranke zu prüfen. Die vollständige Schranke darf nicht stillschweigend abgeschwächt werden.
+Verfügbare Sicherheitspatches wurden aktualisiert. Die öffentliche Formularvalidierung nutzt Zod 4 mit Regressionstests für Normalisierung, Pflichtfelder, Einwilligung und serialisierbare Fehler. Vollständiger und produktionsbezogener Audit müssen ohne Abschwächung der CI-Schranke geprüft werden.
 
 ## Qualitätsprüfungen
 

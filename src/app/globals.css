@@ -5,7 +5,9 @@
 
 @layer base {
   :root {
-    --background: 240 10% 96.1%;
+    --background: 0 0% 100%;
+    --site-margin: clamp(20px, 4.2vw, 72px);
+    --site-max-width: 1480px;
     --foreground: 240 20% 5%;
     --card: 0 0% 100%;
     --card-foreground: 240 20% 5%;
@@ -49,87 +51,33 @@
     --ease-quinn: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  * {
-    @apply border-border;
-  }
-
-  html {
-    scroll-behavior: smooth;
-  }
-
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
     font-family: Helvetica, Arial, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     letter-spacing: 0;
   }
-
-  h1,
-  h2,
-  h3 {
-    overflow-wrap: anywhere;
-  }
-
-  ::selection {
-    background: rgba(30, 107, 114, 0.16);
-    color: var(--quinn-black);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--quinn-teal);
-    outline-offset: 2px;
-  }
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  ::selection { background: rgba(30, 107, 114, 0.16); color: var(--quinn-black); }
+  :focus-visible { outline: 2px solid var(--quinn-teal); outline-offset: 2px; }
 }
 
 @layer components {
-  .quinn-container {
-    @apply mx-auto min-w-0 w-full max-w-7xl px-4 sm:px-8 lg:px-12 xl:px-20;
-  }
-
-  .quinn-section {
-    @apply border-b border-border py-16 sm:py-20;
-  }
-
-  .quinn-eyebrow {
-    @apply text-xs font-semibold uppercase text-muted-foreground;
-    letter-spacing: 0;
-  }
-
-  .quinn-h1 {
-    @apply text-[42px] font-semibold leading-none text-foreground sm:text-[56px] lg:text-[72px];
-    letter-spacing: 0;
-  }
-
-  .quinn-h2 {
-    @apply text-[32px] font-semibold leading-tight text-foreground sm:text-5xl;
-    letter-spacing: 0;
-  }
-
-  .quinn-h3 {
-    @apply text-[32px] font-semibold leading-tight text-foreground;
-    letter-spacing: 0;
-  }
-
-  .quinn-lead {
-    @apply text-lg leading-8 text-secondary-foreground sm:text-[22px];
-  }
-
-  .quinn-card {
-    @apply rounded-2xl border border-border bg-card text-card-foreground shadow-subtle;
-  }
-
-  .quinn-divider {
-    @apply border-t border-border;
-  }
-
-  .quinn-mono {
-    font-family: Courier, "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    letter-spacing: 0;
-  }
+  .quinn-container { @apply mx-auto min-w-0 w-full max-w-7xl px-4 sm:px-8 lg:px-12 xl:px-20; }
+  .quinn-section { @apply border-b border-border py-16 sm:py-20; }
+  .quinn-eyebrow { @apply text-xs font-semibold uppercase text-muted-foreground; letter-spacing: 0; }
+  .quinn-h1 { @apply text-[42px] font-semibold leading-none text-foreground sm:text-[56px] lg:text-[72px]; letter-spacing: 0; }
+  .quinn-h2 { @apply text-[32px] font-semibold leading-tight text-foreground sm:text-5xl; letter-spacing: 0; }
+  .quinn-h3 { @apply text-[32px] font-semibold leading-tight text-foreground; letter-spacing: 0; }
+  .quinn-lead { @apply text-lg leading-8 text-secondary-foreground sm:text-[22px]; }
+  .quinn-card { @apply rounded-2xl border border-border bg-card text-card-foreground shadow-subtle; }
+  .quinn-divider { @apply border-t border-border; }
+  .quinn-mono { font-family: Courier, "Courier New", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; letter-spacing: 0; }
 }
 
-/* Promoted homepage only; production shell and funnels remain unchanged. */
-
+/* Human healthcare marketing: homepage composition and shared editorial system. */
 .taste-home {
   --taste-margin: clamp(20px, 4.2vw, 72px);
   --taste-gap: clamp(24px, 4vw, 64px);
@@ -252,7 +200,7 @@
 .taste-introduction-list { list-style: none; display: grid; gap: 32px; }
 .taste-introduction-list h3 { font-size: 25px; margin-bottom: 12px; }
 .taste-introduction-list p { max-width: 58ch; }
-.taste-home main section { scroll-margin-top: 100px; }
+.taste-home main section { scroll-margin-top: 36px; }
 .taste-home main a, .taste-home summary, .taste-example-options label { touch-action: manipulation; }
 .taste-faq { padding-top: 0; display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--taste-gap); }
 .taste-faq-list details { border-bottom: 1px solid var(--quinn-border); }
@@ -270,6 +218,16 @@
 .taste-close-actions a { font-size: 16px; font-weight: 500; border: 0; border-radius: 6px; padding: 14px 20px; color: var(--quinn-black); background: var(--quinn-white); }
 .taste-close-actions a:hover { background: var(--quinn-teal-soft); }
 .taste-close-actions svg { display: none; }
+.quinn-site-header { position: relative; border-bottom: 1px solid var(--quinn-border); }
+.quinn-site-header details:not([open]) > :not(summary) { display: none; }
+.quinn-site-header header > a span { font-size: 30px; }
+.quinn-site-footer { border: 0; }
+.quinn-site-footer > div > div:nth-child(2) { gap: 32px; }
+.quinn-site-footer a,
+.quinn-site-footer p,
+.quinn-site-footer button { font-size: 16px; }
+.quinn-site-footer a { min-height: 32px; }
+.quinn-site-footer a > span { font-size: 40px; }
 @media (max-width: 1023px) {
   .taste-hero-stage { grid-template-columns: 1fr; gap: 28px; }
   .taste-headline { font-size: clamp(21px, 5.94vw, 61px); }

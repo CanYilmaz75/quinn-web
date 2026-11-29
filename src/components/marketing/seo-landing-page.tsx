@@ -6,7 +6,7 @@ import { ArrowRight, BadgeCheck, CheckCircle2, HelpCircle, ShieldCheck, Target }
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { TrackedDemoLink } from "@/components/analytics/tracked-demo-link";
-import { Button } from "@/components/ui/button";
+import styles from "./seo-landing-page.module.css";
 import { buildDemoHref, type DemoIntent } from "@/lib/demo-intent";
 
 type SeoLandingPageProps = {
@@ -82,40 +82,36 @@ export function SeoLandingPage({
       };
 
   return (
-    <main className="min-h-screen bg-quinn-warm text-foreground">
+    <main className={`quinn-editorial-page ${styles.page}`}>
       <SiteHeader locale={locale} />
-      <section className="quinn-container grid gap-12 py-16 sm:py-24 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
+      <section className={`${styles.frame} ${styles.hero}`}>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">{eyebrow}</p>
-          <h1 className="mt-6 max-w-4xl text-[42px] font-semibold leading-[0.98] tracking-[-0.035em] text-[#0A0A0F] sm:text-[64px]">
+          <p className={styles.eyebrow}>{eyebrow}</p>
+          <h1 className={styles.title}>
             {title}
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-secondary-foreground">{description}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="rounded-xl bg-[#0A0A0F] px-7 hover:bg-[#1E6B72]">
-              <TrackedDemoLink href={demoHref} locale={locale} source="seo-landing">
-                {primaryCta}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </TrackedDemoLink>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="rounded-xl border-[#DDE8E4] bg-white px-7">
-              <Link href={secondaryHref}>{secondaryCta}</Link>
-            </Button>
+          <p className={styles.intro}>{description}</p>
+          <div className={styles.actions}>
+            <TrackedDemoLink href={demoHref} locale={locale} source="seo-landing" className="taste-button">
+              {primaryCta}
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </TrackedDemoLink>
+            <Link href={secondaryHref} className="taste-link">{secondaryCta}</Link>
           </div>
         </div>
-        <div className="rounded-[2rem] border border-[#DDE8E4] bg-white p-4 shadow-subtle">
-          <div className="rounded-[1.5rem] bg-[#E7F1EE] p-6">
-            <div className="flex items-center justify-between gap-4">
+        <div className={styles.review}>
+          <div className={styles.reviewBody}>
+            <div className={styles.reviewHeading}>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Quinn</p>
-                <h2 className="mt-2 text-2xl font-semibold text-[#0A0A0F]">{labels.reviewWorkflow}</h2>
+                <p className={styles.wordmark}>Quinn</p>
+                <h2 className={styles.reviewTitle}>{labels.reviewWorkflow}</h2>
               </div>
-              <span className="rounded-full bg-white px-3 py-2 text-xs font-semibold text-[#1E6B72]">{labels.humanApproval}</span>
+              <span className={styles.approval}>{labels.humanApproval}</span>
             </div>
-            <div className="mt-6 space-y-3">
+            <div className={styles.reviewPoints}>
               {points.map((point) => (
-                <div key={point} className="flex gap-3 rounded-2xl bg-white p-4 text-sm leading-6 text-secondary-foreground">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1E6B72]" />
+                <div key={point} className={styles.reviewPoint}>
+                  <CheckCircle2 className={styles.check} />
                   {point}
                 </div>
               ))}
@@ -125,18 +121,18 @@ export function SeoLandingPage({
       </section>
 
       {problemTitle ? (
-        <section className="bg-white py-16 sm:py-24">
-          <div className="quinn-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+        <section className={styles.section}>
+          <div className={`${styles.frame} ${styles.split}`}>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Problem</p>
-              <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[52px]">{problemTitle}</h2>
-              {problemDescription ? <p className="mt-6 text-lg leading-8 text-secondary-foreground">{problemDescription}</p> : null}
+              <p className={styles.eyebrow}>Problem</p>
+              <h2 className={styles.heading}>{problemTitle}</h2>
+              {problemDescription ? <p className={styles.description}>{problemDescription}</p> : null}
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className={styles.entries}>
               {problemItems.map((item) => (
-                <div key={item} className="rounded-3xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
-                  <Target className="h-6 w-6 text-[#1E6B72]" />
-                  <p className="mt-5 text-sm font-medium leading-7 text-secondary-foreground">{item}</p>
+                <div key={item} className={styles.entry}>
+                  <Target className={styles.icon} />
+                  <p className={styles.entryText}>{item}</p>
                 </div>
               ))}
             </div>
@@ -144,35 +140,35 @@ export function SeoLandingPage({
         </section>
       ) : null}
 
-      <section className={problemTitle ? "bg-quinn-warm py-16 sm:py-24" : "bg-white py-16 sm:py-24"}>
-        <div className="quinn-container grid gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+      <section className={styles.section}>
+        <div className={`${styles.frame} ${styles.split}`}>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">{labels.workflow}</p>
-            <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[52px]">{workflowTitle}</h2>
-            <p className="mt-6 text-lg leading-8 text-secondary-foreground">{workflowDescription}</p>
+            <p className={styles.eyebrow}>{labels.workflow}</p>
+            <h2 className={styles.heading}>{workflowTitle}</h2>
+            <p className={styles.description}>{workflowDescription}</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className={styles.entries}>
             {workflow.map((item) => (
-              <article key={item.title} className="rounded-3xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
-                <BadgeCheck className="h-6 w-6 text-[#1E6B72]" />
-                <h3 className="mt-5 text-xl font-semibold text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-secondary-foreground">{item.description}</p>
+              <article key={item.title} className={styles.entry}>
+                <BadgeCheck className={styles.icon} />
+                <h3 className={styles.entryTitle}>{item.title}</h3>
+                <p className={styles.entryText}>{item.description}</p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="quinn-container py-16 sm:py-24">
-        <div className="grid gap-10 rounded-[2rem] border border-[#DDE8E4] bg-white p-8 shadow-subtle sm:p-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <section className={`${styles.frame} ${styles.section}`}>
+        <div className={styles.split}>
           <div>
-            <ShieldCheck className="h-8 w-8 text-[#1E6B72]" />
-            <h2 className="mt-5 text-[32px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[48px]">{proofTitle}</h2>
-            <p className="mt-5 text-lg leading-8 text-secondary-foreground">{proofDescription}</p>
+            <ShieldCheck className={styles.icon} />
+            <h2 className={styles.heading}>{proofTitle}</h2>
+            <p className={styles.description}>{proofDescription}</p>
           </div>
-          <div className="space-y-3">
+          <div className={styles.entries}>
             {proofPoints.map((point) => (
-              <div key={point} className="rounded-2xl bg-[#F6F0E3] p-4 text-sm font-medium leading-6 text-[#0A0A0F]">
+              <div key={point} className={styles.proofPoint}>
                 {point}
               </div>
             ))}
@@ -181,18 +177,18 @@ export function SeoLandingPage({
       </section>
 
       {metricsTitle ? (
-        <section className="bg-white py-16 sm:py-24">
-          <div className="quinn-container">
-            <div className="max-w-3xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">{labels.metrics}</p>
-              <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[52px]">{metricsTitle}</h2>
-              {metricsDescription ? <p className="mt-6 text-lg leading-8 text-secondary-foreground">{metricsDescription}</p> : null}
+        <section className={styles.section}>
+          <div className={styles.frame}>
+            <div className={styles.sectionIntro}>
+              <p className={styles.eyebrow}>{labels.metrics}</p>
+              <h2 className={styles.heading}>{metricsTitle}</h2>
+              {metricsDescription ? <p className={styles.description}>{metricsDescription}</p> : null}
             </div>
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={styles.metrics}>
               {metrics.map((metric) => (
-                <article key={metric.label} className="rounded-3xl border border-[#E8E8EC] bg-[#FBFAF6] p-6">
-                  <h3 className="text-lg font-semibold text-foreground">{metric.label}</h3>
-                  <p className="mt-3 text-sm leading-7 text-secondary-foreground">{metric.description}</p>
+                <article key={metric.label} className={styles.entry}>
+                  <h3 className={styles.entryTitle}>{metric.label}</h3>
+                  <p className={styles.entryText}>{metric.description}</p>
                 </article>
               ))}
             </div>
@@ -201,18 +197,18 @@ export function SeoLandingPage({
       ) : null}
 
       {faqTitle ? (
-        <section className="quinn-container py-16 sm:py-24">
-          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
+        <section className={`${styles.frame} ${styles.section}`}>
+          <div className={styles.split}>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">FAQ</p>
-              <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[52px]">{faqTitle}</h2>
+              <p className={styles.eyebrow}>FAQ</p>
+              <h2 className={styles.heading}>{faqTitle}</h2>
             </div>
-            <div className="space-y-4">
+            <div className={styles.entries}>
               {faqs.map((faq) => (
-                <article key={faq.question} className="rounded-3xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
-                  <HelpCircle className="h-5 w-5 text-[#1E6B72]" />
-                  <h3 className="mt-4 text-xl font-semibold text-foreground">{faq.question}</h3>
-                  <p className="mt-3 text-sm leading-7 text-secondary-foreground">{faq.answer}</p>
+                <article key={faq.question} className={styles.entry}>
+                  <HelpCircle className={styles.icon} />
+                  <h3 className={styles.entryTitle}>{faq.question}</h3>
+                  <p className={styles.entryText}>{faq.answer}</p>
                 </article>
               ))}
             </div>
@@ -220,16 +216,14 @@ export function SeoLandingPage({
         </section>
       ) : null}
 
-      <section className="bg-[#102F33] py-16 text-white sm:py-24">
-        <div className="quinn-container grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E7F1EE]">{labels.pilotReady}</p>
-            <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] sm:text-[52px]">{footerTitle}</h2>
-            <p className="mt-6 text-lg leading-8 text-white/75">{footerDescription}</p>
+      <section className={`${styles.section} ${styles.closing}`}>
+        <div className={`${styles.frame} ${styles.closingLayout}`}>
+          <div className={styles.sectionIntro}>
+            <p className={styles.eyebrow}>{labels.pilotReady}</p>
+            <h2 className={styles.heading}>{footerTitle}</h2>
+            <p className={styles.description}>{footerDescription}</p>
           </div>
-          <Button asChild size="lg" className="rounded-xl bg-white px-7 text-[#0A0A0F] hover:bg-[#E7F1EE]">
-            <TrackedDemoLink href={demoHref} locale={locale} source="seo-landing">{primaryCta}</TrackedDemoLink>
-          </Button>
+          <TrackedDemoLink href={demoHref} locale={locale} source="seo-landing" className="taste-button">{primaryCta}</TrackedDemoLink>
         </div>
       </section>
       <SiteFooter locale={locale} />

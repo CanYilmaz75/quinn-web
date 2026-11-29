@@ -4,13 +4,13 @@
 
 Can approved promotion to the public website `https://quinnhealth.de`. The Vercel project is `quinn-pws` (`prj_d1ueKdErJki7UOFA34mXSfrnZz2f`), linked to `CanYilmaz75/quinn-web`, production branch `main`.
 
-Promoted homepage source: `CanYilmaz75/quinn-web-staging` at `81ffb80d89dd913116ce97f08bc000fb3c2a4644`. Only the shared DE/EN homepage, its static multilingual examples, locally hosted hero image and homepage CSS were ported. Existing product proof components remain for their hub consumers. No staging banner, receipt storage, synthetic email restriction, noindex or Blob dependency was copied.
+Promoted public presentation source: `CanYilmaz75/quinn-web-staging` at `81ffb80d89dd913116ce97f08bc000fb3c2a4644`. The existing DE/EN homepage remains intact; the complete shared editorial system, subpage styling, demo composition, SIS intake and new shift-handover pages are now ported. No staging banner, receipt storage, synthetic email restriction, noindex or Blob dependency is copied.
 
 ## Product and design boundaries
 
 Approved two-line hero and typographic Quinn branding are retained. General documentation assistance leads; multilingual capture remains optional and subject to suitability assessment. Pflege and Medizin examples stay equal, fictional and source-bound. Unknown information stays unknown; review responsibility and manual Fachsystem handoff remain explicit. Native example selectors and FAQ work without JavaScript.
 
-Production header/footer, login destination, demo/newsletter APIs, app proxy, consent-gated analytics, SEO metadata, robots and sitemap remain unchanged. Homepage anchor offsets account for the existing sticky production header. The obsolete global marketing loading boundary was removed after live no-JavaScript QA showed it hid the server-rendered content until React's reveal script ran; the homepage now renders directly.
+Production login destination, demo/newsletter APIs, app proxy and consent-gated analytics remain unchanged. Header/footer adopt the staging editorial presentation, while login labels and real form success/consent contracts remain production-specific. New handover routes join the bilingual metadata map and sitemap. The obsolete global marketing loading boundary stays removed so server-rendered content remains visible without JavaScript.
 
 ## Hero asset provenance
 
@@ -18,7 +18,7 @@ Production header/footer, login destination, demo/newsletter APIs, app proxy, co
 
 ## Dependency maintenance
 
-Next.js and matching ESLint config were updated within the existing major version to address the critical advisory affecting the previous installed Next version. Compatible audit fixes were applied without `--force`. Zod 3 remains in place to preserve the current production form validation contract; its audit finding is reported separately, not hidden by weakening CI.
+Next.js and compatible transitive security patches remain on the production line rather than being downgraded to staging versions. Zod was migrated to patched version 4.6.7; executable schema tests preserve public normalization, consent and error contracts. The complete audit gate remains enabled and must pass.
 
 ## Verification
 

@@ -23,12 +23,12 @@ const principles = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader locale="en" />
-      <section className="border-b border-border bg-quinn-warm py-16 sm:py-24">
+      <section className="border-b border-border bg-white py-16 sm:py-24">
         <div className="quinn-container max-w-5xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Founder-led · Product and pilot phase</p>
-          <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[0.98] tracking-[-0.04em] text-foreground sm:text-[68px]">
+          <p className="text-xs font-semibold text-[#1E6B72]">Founder-led · Product and pilot phase</p>
+          <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[0.98] text-foreground sm:text-[68px]">
             Quinn is built directly by Can Yilmaz.
           </h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-secondary-foreground">
@@ -39,9 +39,9 @@ export default function AboutPage() {
 
       <section className="bg-white py-16 sm:py-24">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
-          <div className="rounded-[2rem] border border-[#DDE8E4] bg-[#E7F1EE] p-7 sm:p-9">
-            <div className="flex h-20 w-20 items-center justify-center rounded-[1.5rem] bg-white text-2xl font-semibold tracking-[-0.04em] text-[#1E6B72]">CY</div>
-            <h2 className="mt-7 text-3xl font-semibold tracking-[-0.03em] text-foreground">Can Yilmaz</h2>
+          <div className="border-t border-[#DDE8E4] py-7 sm:py-9">
+            <div className="flex h-20 w-20 items-center justify-center bg-white text-2xl font-semibold text-[#1E6B72]">CY</div>
+            <h2 className="mt-7 text-3xl font-semibold text-foreground">Can Yilmaz</h2>
             <p className="mt-2 text-sm font-semibold text-[#1E6B72]">Founder · Quinn Health</p>
             <p className="mt-5 text-sm leading-7 text-secondary-foreground">
               Responsible for product, technology and the practical introduction of Quinn into documentation-adjacent workflows.
@@ -53,8 +53,8 @@ export default function AboutPage() {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">How we judge Quinn</p>
-            <h2 className="mt-5 text-[34px] font-semibold leading-tight tracking-[-0.03em] text-foreground sm:text-[48px]">
+            <p className="text-xs font-semibold text-muted-foreground">How we judge Quinn</p>
+            <h2 className="mt-5 text-[34px] font-semibold leading-tight text-foreground sm:text-[48px]">
               Less friction in documentation, without hiding responsibility.
             </h2>
             <p className="mt-6 text-lg leading-8 text-secondary-foreground">

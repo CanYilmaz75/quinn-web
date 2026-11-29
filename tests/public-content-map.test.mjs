@@ -31,7 +31,7 @@ test("shared metadata names nursing and medicine without erasing care SEO", () =
 });
 
 test("SEO pairs are unique, preserve existing routes and include nursing hub", () => {
-  assert.equal(content.publicSeoPairs.length, 23);
+  assert.equal(content.publicSeoPairs.length, 24);
   const slugs = content.publicSeoPairs.flat();
   assert.equal(new Set(slugs).size, slugs.length);
   for (const pair of content.publicSeoPairs) {

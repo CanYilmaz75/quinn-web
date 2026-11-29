@@ -58,12 +58,12 @@ const legalSections = [
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">{children}</p>;
+  return <p className="text-xs font-semibold text-muted-foreground">{children}</p>;
 }
 
 export default function LegalNoticePage() {
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader locale="en" />
 
       <section className="quinn-container py-16 sm:py-20">
@@ -78,14 +78,14 @@ export default function LegalNoticePage() {
             <p className="mt-6 text-sm text-muted-foreground">Last updated: {legalDetails.lastUpdatedEn}</p>
           </div>
 
-          <div className="rounded-lg border border-border bg-[#F4F4F6] p-5 sm:p-6">
+          <div className="border-t border-border py-5 sm:py-6">
             <div className="grid gap-4 sm:grid-cols-2">
               {contactDetails.map((item) => {
                 const Icon = item.icon;
                 return (
                   <div key={item.label} className="min-w-0">
                     <Icon className="h-4 w-4 text-foreground" />
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-normal text-muted-foreground">
+                    <p className="mt-4 text-xs font-semibold text-muted-foreground">
                       {item.label}
                     </p>
                     <a className="mt-2 block break-words text-sm leading-6 text-secondary-foreground underline-offset-4 hover:underline" href={item.href}>{item.value}</a>
@@ -97,7 +97,7 @@ export default function LegalNoticePage() {
         </div>
       </section>
 
-      <section className="bg-[#F4F4F6] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
             <Eyebrow>Details</Eyebrow>
@@ -105,7 +105,7 @@ export default function LegalNoticePage() {
               Legal base data.
             </h2>
           </div>
-          <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <div className="overflow-hidden border-t border-border bg-white">
             {companyDetails.map((item) => (
               <div key={item.label} className="grid gap-2 border-b border-border px-5 py-5 last:border-b-0 sm:grid-cols-[0.38fr_0.62fr]">
                 <p className="text-sm font-semibold text-foreground">{item.label}</p>

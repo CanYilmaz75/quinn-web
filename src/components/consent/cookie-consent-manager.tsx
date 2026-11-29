@@ -264,7 +264,7 @@ export function CookieConsentManager() {
               </button>
             </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:w-[24rem]">
+          <div className="grid grid-cols-2 gap-2">
             <Button type="button" size="sm" onClick={acceptAll} className="rounded-xl">
               <Check className="mr-2 h-4 w-4" />
               {isEnglish ? "Accept all" : "Alle akzeptieren"}
@@ -273,7 +273,7 @@ export function CookieConsentManager() {
               <X className="mr-2 h-4 w-4" />
               {isEnglish ? "Reject" : "Ablehnen"}
             </Button>
-            <Button type="button" size="sm" variant="ghost" onClick={saveSelection} className="col-span-2 rounded-xl sm:col-span-1">
+            <Button type="button" size="sm" variant="ghost" onClick={saveSelection} className="col-span-2 rounded-xl">
               {isEnglish ? "Save selection" : "Auswahl speichern"}
             </Button>
           </div>

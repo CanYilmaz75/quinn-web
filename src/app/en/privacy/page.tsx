@@ -36,11 +36,11 @@ const privacySections = [
   ["13. Changes", "This privacy information may be updated if the product, providers, law or processing operations change."]
 ];
 
-function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">{children}</p>; }
+function Eyebrow({ children }: { children: React.ReactNode }) { return <p className="text-xs font-semibold text-muted-foreground">{children}</p>; }
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader locale="en" />
       <section className="quinn-container py-16 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-start">
@@ -51,11 +51,11 @@ export default function PrivacyPage() {
             <p className="mt-6 text-sm text-muted-foreground">Last updated: {legalDetails.lastUpdatedEn}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {quickFacts.map((item) => { const Icon = item.icon; return <div key={item.label} className="rounded-lg border border-border bg-[#F4F4F6] p-5"><Icon className="h-4 w-4 text-foreground" /><p className="mt-4 text-xs font-semibold uppercase tracking-normal text-muted-foreground">{item.label}</p><p className="mt-2 text-sm leading-6 text-secondary-foreground">{item.value}</p></div>; })}
+            {quickFacts.map((item) => { const Icon = item.icon; return <div key={item.label} className="border-t border-border py-5"><Icon className="h-4 w-4 text-foreground" /><p className="mt-4 text-xs font-semibold text-muted-foreground">{item.label}</p><p className="mt-2 text-sm leading-6 text-secondary-foreground">{item.value}</p></div>; })}
           </div>
         </div>
       </section>
-      <section className="bg-[#F4F4F6] py-16 sm:py-20"><div className="quinn-container grid gap-10 lg:grid-cols-[0.72fr_1.28fr]"><div><Eyebrow>Required information</Eyebrow><h2 className="mt-5 text-3xl font-semibold leading-tight text-foreground sm:text-5xl">Processing explained transparently.</h2></div><div className="space-y-8">{privacySections.map(([title, body]) => <section key={title}><h3 className="text-xl font-semibold text-foreground">{title}</h3><p className="mt-3 text-sm leading-7 text-secondary-foreground">{body}</p></section>)}</div></div></section>
+      <section className="bg-white py-16 sm:py-20"><div className="quinn-container grid gap-10 lg:grid-cols-[0.72fr_1.28fr]"><div><Eyebrow>Required information</Eyebrow><h2 className="mt-5 text-3xl font-semibold leading-tight text-foreground sm:text-5xl">Processing explained transparently.</h2></div><div className="space-y-8">{privacySections.map(([title, body]) => <section key={title}><h3 className="text-xl font-semibold text-foreground">{title}</h3><p className="mt-3 text-sm leading-7 text-secondary-foreground">{body}</p></section>)}</div></div></section>
       <SiteFooter locale="en" />
     </main>
   );

@@ -60,26 +60,26 @@ const agenda = [
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">{children}</p>;
+  return <p className="text-xs font-semibold text-[#1E6B72]">{children}</p>;
 }
 
 function AmsterdamCard() {
   return (
-    <div className="rounded-[2rem] border border-[#DDE8E4] bg-white p-4 shadow-subtle">
-      <div className="rounded-[1.5rem] border border-[#E8E8EC] bg-[#FBFAF6] p-5">
+    <div className="bg-white">
+      <div className="border-t border-[#E8E8EC] py-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <p className="text-lg font-semibold tracking-[-0.04em] text-[#0A0A0F]">Quinn</p>
+            <p className="text-lg font-semibold text-[#0A0A0F]">Quinn</p>
             <div>
               <p className="text-xs text-secondary-foreground">HLTH Europe · Amsterdam</p>
             </div>
           </div>
-          <span className="rounded-full bg-[#E7F1EE] px-3 py-1 text-xs font-semibold text-[#1E6B72]">Amsterdam oder remote</span>
+          <span className="px-3 py-1 text-xs font-semibold text-[#1E6B72]">Amsterdam oder remote</span>
         </div>
 
         <div className="mt-8 space-y-4">
-          <div className="rounded-2xl border border-[#E8E8EC] bg-white p-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">Founder question</p>
+          <div className="border-t border-[#E8E8EC] bg-white py-4">
+            <p className="text-xs font-semibold text-muted-foreground">Founder question</p>
             <p className="mt-3 text-xl font-semibold leading-tight text-foreground">
               How much healthcare documentation work happens before anyone opens the system?
             </p>
@@ -91,15 +91,15 @@ function AmsterdamCard() {
               ["System", "ergänzt bestehende Fachsysteme"],
               ["Control", "fachliche Freigabe bleibt im Team"]
             ].map(([label, value]) => (
-              <div key={label} className="rounded-2xl border border-[#E8E8EC] bg-white p-4">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">{label}</p>
+              <div key={label} className="border-t border-[#E8E8EC] bg-white py-4">
+                <p className="text-xs font-semibold text-muted-foreground">{label}</p>
                 <p className="mt-2 text-sm font-semibold leading-6 text-foreground">{value}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 rounded-2xl bg-[#E7F1EE] p-4">
+        <div className="mt-6 p-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-[#1E6B72]">
             <Coffee className="h-5 w-5" />
             Documentation Sprint — Amsterdam oder remote.
@@ -115,14 +115,14 @@ function AmsterdamCard() {
 
 export default function HlthLandingPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="quinn-editorial-page min-h-screen bg-white">
       <SiteHeader />
 
-      <section className="border-b border-border bg-[#FBFAF6] py-16 sm:py-20">
+      <section className="border-b border-border bg-white py-16 sm:py-20">
         <div className="quinn-container grid gap-12 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
           <div>
             <Eyebrow>Quinn rund um HLTH Europe 2026</Eyebrow>
-            <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-none tracking-[-0.04em] text-foreground sm:text-[58px] lg:text-[72px]">
+            <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-none text-foreground sm:text-[58px] lg:text-[72px]">
               Treffen wir uns in Amsterdam über Healthcare-Dokumentation, die Teams wirklich entlastet.
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-secondary-foreground sm:text-[21px]">
@@ -143,7 +143,7 @@ export default function HlthLandingPage() {
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {proofPoints.map((point) => (
-                <div key={point} className="flex items-start gap-3 rounded-2xl border border-[#E8E8EC] bg-white px-4 py-3 text-sm font-medium text-secondary-foreground">
+                <div key={point} className="flex items-start gap-3 border-t border-[#E8E8EC] bg-white py-3 text-sm font-medium text-secondary-foreground">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#1E6B72]" />
                   <span>{point}</span>
                 </div>
@@ -169,8 +169,8 @@ export default function HlthLandingPage() {
             {meetingTargets.map((target) => {
               const Icon = target.icon;
               return (
-                <article key={target.title} className="rounded-3xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1EE] text-[#1E6B72]">
+                <article key={target.title} className="border-t border-[#E8E8EC] bg-white py-6">
+                  <div className="flex h-12 w-12 items-center justify-center text-[#1E6B72]">
                     <Icon className="h-6 w-6" />
                   </div>
                   <h3 className="mt-6 text-xl font-semibold text-foreground">{target.title}</h3>
@@ -182,7 +182,7 @@ export default function HlthLandingPage() {
         </div>
       </section>
 
-      <section className="quinn-section bg-[#FBFAF6]">
+      <section className="quinn-section bg-white">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           <div>
             <Eyebrow>Workflow</Eyebrow>
@@ -194,9 +194,9 @@ export default function HlthLandingPage() {
 
           <div className="space-y-4">
             {workflow.map((step) => (
-              <div key={step.title} className="rounded-3xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
+              <div key={step.title} className="border-t border-[#E8E8EC] bg-white py-6">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E7F1EE] text-[#1E6B72]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center text-[#1E6B72]">
                     <ClipboardList className="h-5 w-5" />
                   </div>
                   <div>
@@ -212,7 +212,7 @@ export default function HlthLandingPage() {
 
       <section className="quinn-section bg-white">
         <div className="quinn-container grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
-          <div className="rounded-[2rem] border border-[#DDE8E4] bg-white p-6 shadow-subtle">
+          <div className="border-t border-[#DDE8E4] bg-white py-6">
             <div className="flex items-center gap-3">
               <MessageSquareText className="h-6 w-6 text-[#1E6B72]" />
               <p className="text-sm font-semibold text-foreground">Gespräch in Amsterdam</p>
@@ -253,14 +253,14 @@ export default function HlthLandingPage() {
         </div>
       </section>
 
-      <section className="border-b border-border bg-[#0A0A0F] py-14 text-white">
+      <section className="border-b border-border bg-white py-14 text-foreground">
         <div className="quinn-container flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#A7D8D2]">Kurzpositionierung</p>
+            <p className="text-xs font-semibold text-secondary-foreground">Kurzpositionierung</p>
             <p className="mt-4 text-2xl font-semibold leading-tight sm:text-3xl">
               AI sollte Pflege- und Versorgungsteams Zeit zurückgeben — nicht ein weiteres System erzeugen.
             </p>
-            <p className="mt-4 text-sm leading-6 text-white/70">
+            <p className="mt-4 text-sm leading-6 text-secondary-foreground">
               Quinn arbeitet vor und um bestehende Systeme herum: aus Gesprächen und Notizen werden strukturierte Entwürfe, die Menschen prüfen und freigeben.
             </p>
           </div>

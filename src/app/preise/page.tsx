@@ -96,19 +96,19 @@ export default function PricingPage() {
   const faqJsonLd = buildFaqJsonLd(faqs);
 
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <SiteHeader />
 
-      <section className="quinn-container py-12 text-center sm:py-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Preise</p>
-        <h1 className="mx-auto mt-4 max-w-4xl text-[36px] font-semibold leading-tight tracking-[-0.03em] sm:mt-6 sm:text-[58px]">
+      <section className="quinn-container py-12 sm:py-28">
+        <p className="text-xs font-semibold text-[#1E6B72]">Preise</p>
+        <h1 className="mt-4 max-w-4xl text-[36px] font-semibold leading-tight sm:mt-6 sm:text-[58px]">
           Beratungsgestützte Preise für Pflege und Medizin.
         </h1>
-        <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-secondary-foreground sm:mt-6 sm:text-lg sm:leading-8">
+        <p className="mt-4 max-w-3xl text-base leading-7 text-secondary-foreground sm:mt-6 sm:text-lg sm:leading-8">
           Quinn startet nicht über einen Standardtarif, sondern über ein kurzes Preisgespräch. So passen Ablauf, Rollen, Datenschutzprüfung, Pilotbudget und Einführung zur Realität Ihrer Einrichtung.
         </p>
-        <p className="mx-auto mt-4 max-w-2xl rounded-2xl border border-[#DDE8E4] bg-[#FBFAF6] px-5 py-4 text-sm font-medium leading-6 text-secondary-foreground sm:mt-5">
+        <p className="mt-4 max-w-2xl border-t border-[#DDE8E4] py-4 text-sm font-medium leading-6 text-secondary-foreground sm:mt-5">
           Kein öffentlicher Listenpreis: In 15 Minuten klären wir Ablauf, Organisationsgröße und den passenden Budgetrahmen — ohne Kaufverpflichtung.
         </p>
         <Button asChild size="lg" className="mt-5 px-7 sm:mt-6">
@@ -119,14 +119,14 @@ export default function PricingPage() {
         </Button>
       </section>
 
-      <section className="bg-[#FBFAF6] py-12 sm:py-16">
+      <section className="bg-white py-12 sm:py-16">
         <div className="quinn-container grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-3">
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`min-w-0 rounded-[1.5rem] border bg-white p-6 shadow-subtle ${plan.featured ? "border-[#1E6B72]" : "border-[#E8E8EC]"}`}
+              className={`min-w-0 border-t bg-white py-8 ${plan.featured ? "border-[#1E6B72]" : "border-[#E8E8EC]"}`}
             >
-              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1E6B72]">{plan.name}</p>
+              <p className="text-sm font-semibold text-[#1E6B72]">{plan.name}</p>
               <p className="mt-5 text-3xl font-semibold text-foreground">{plan.price}</p>
               <p className="mt-2 min-h-12 text-sm font-medium leading-6 text-secondary-foreground">{plan.subtitle}</p>
               <p className="mt-5 min-h-28 text-sm leading-7 text-secondary-foreground">{plan.audience}</p>
@@ -152,7 +152,7 @@ export default function PricingPage() {
       <section className="quinn-container py-16 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Immer enthalten</p>
+            <p className="text-xs font-semibold text-[#1E6B72]">Immer enthalten</p>
             <h2 className="mt-5 quinn-h2">Preislogik folgt messbarer Nutzung, nicht Pakettricks.</h2>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
               Der Kern bleibt gleich: Entwurf, Prüfung, Freigabe, Übernahme. Unterschiede entstehen durch Pilotumfang, Standortzahl, Teamrollen, Support und QM-Steuerung.
@@ -160,7 +160,7 @@ export default function PricingPage() {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {included.map((item) => (
-              <div key={item} className="flex gap-3 rounded-2xl border border-[#E8E8EC] bg-white p-5 text-sm font-medium text-foreground">
+              <div key={item} className="flex gap-3 border-t border-[#E8E8EC] bg-white py-5 text-sm font-medium text-foreground">
                 <ShieldCheck className="h-5 w-5 shrink-0 text-[#1E6B72]" />
                 <span>{item}</span>
               </div>
@@ -169,15 +169,15 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="bg-[#FBFAF6] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">FAQ</p>
+            <p className="text-xs font-semibold text-[#1E6B72]">FAQ</p>
             <h2 className="mt-5 text-3xl font-semibold leading-tight sm:text-5xl">Fragen vor dem Preisgespräch.</h2>
           </div>
           <div className="space-y-6">
             {faqs.map((faq) => (
-              <article key={faq.question} className="rounded-2xl border border-[#E8E8EC] bg-white p-6 shadow-subtle">
+              <article key={faq.question} className="border-t border-[#E8E8EC] bg-white py-6">
                 <h3 className="text-xl font-semibold text-foreground">{faq.question}</h3>
                 <p className="mt-3 text-sm leading-7 text-secondary-foreground">{faq.answer}</p>
               </article>
@@ -186,12 +186,12 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section className="quinn-container py-16 text-center sm:py-20">
-        <h2 className="mx-auto max-w-3xl quinn-h2">Lassen Sie uns den passenden Rahmen kurz klären.</h2>
-        <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-secondary-foreground">
+      <section className="quinn-container py-16 sm:py-20">
+        <h2 className="max-w-3xl quinn-h2">Lassen Sie uns den passenden Rahmen kurz klären.</h2>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-secondary-foreground">
           In 15 Minuten klären wir Ablauf, Teamgröße, Pilotbudget und nächsten Schritt. Wenn Sie lieber allgemein starten möchten: Beratung anfragen reicht als erster Schritt.
         </p>
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col justify-start gap-3 sm:flex-row">
           <Button asChild size="lg" className="px-7">
             <Link href="/demo-buchen?intent=pilot-pricing">Preisgespräch anfragen</Link>
           </Button>

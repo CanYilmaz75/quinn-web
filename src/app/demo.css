@@ -1,0 +1,47 @@
+/* A dedicated conversion composition, not a stack of marketing sections. */
+.quinn-demo-main { background: var(--quinn-warm); border-bottom: 1px solid var(--quinn-border); }
+.quinn-demo-page .quinn-demo-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 110px); max-width: 1320px; padding-block: clamp(48px, 6vw, 88px); align-items: start; grid-template-areas: "intro form" "details form"; row-gap: 28px; }
+.quinn-demo-intro { grid-area: intro; min-width: 0; padding-top: 26px; }
+.quinn-demo-details { grid-area: details; min-width: 0; }
+.quinn-demo-eyebrow { font-size: 15px; font-weight: 500; color: var(--quinn-teal); margin-bottom: 22px; }
+.quinn-demo-page .quinn-demo-intro h1 { font-size: clamp(36px, 3.6vw, 52px); letter-spacing: -.045em; line-height: 1.08; text-wrap: initial; max-width: 19ch; }
+.quinn-demo-lead { font-size: 18px; line-height: 1.65; max-width: 43ch; margin-top: 26px; color: var(--quinn-secondary); }
+.quinn-demo-points { display: grid; gap: 26px; margin-top: 0; }
+.quinn-demo-points article { position: relative; padding-left: 28px; }
+.quinn-demo-points article::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--quinn-teal); font-size: 18px; }
+.quinn-demo-page .quinn-demo-points h2 { font-size: 19px; line-height: 1.35; letter-spacing: -.02em; text-wrap: initial; }
+.quinn-demo-points p { margin-top: 7px; font-size: 15px; line-height: 1.65; color: var(--quinn-secondary); max-width: 46ch; }
+.quinn-demo-person { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--quinn-border); font-size: 14px; color: var(--quinn-secondary); }
+.quinn-demo-person strong { font-weight: 500; color: var(--quinn-black); }
+.quinn-demo-form-region { grid-area: form; min-width: 0; scroll-margin-top: 24px; }
+.quinn-demo-form { min-width: 0; padding: clamp(24px, 3vw, 40px); background: white; border: 1px solid var(--quinn-border); border-radius: 16px; box-shadow: 0 12px 40px #102f3306; }
+.quinn-demo-page .quinn-demo-form h2 { font-size: 27px; line-height: 1.2; letter-spacing: -.035em; text-wrap: initial; margin-top: 0; }
+.quinn-demo-form-note { font-size: 14px; line-height: 1.6; margin-top: 12px; color: var(--quinn-secondary); }
+.quinn-demo-data-note { padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--quinn-border); color: var(--quinn-secondary); font-size: 12px; line-height: 1.6; }
+.quinn-demo-form form { display: grid; gap: 16px; margin-top: 24px; }
+.quinn-demo-page .quinn-demo-form form.space-y-4 > * { margin-block: 0; }
+.quinn-demo-form form > label, .quinn-demo-form form > div > label { display: block; }
+.quinn-demo-form form > label:has(>input[type="checkbox"]) { display: flex; }
+.quinn-demo-form input:not([type="checkbox"]), .quinn-demo-form select { min-height: 48px; height: auto; font-size: 15px; padding-block: 11px; border-color: #d9dedc; background: white; }
+.quinn-demo-form label { font-size: 14px; line-height: 1.5; }
+.quinn-demo-form label:has(>input[type="checkbox"]) { font-size: 12px; }
+.quinn-demo-form button[type="submit"] { min-height: 50px; height: auto; font-size: 16px; margin-top: 22px; }
+.quinn-demo-page .quinn-demo-success h2 { margin-top: 20px; }
+@media (max-width: 1023px) {
+ .quinn-demo-page .quinn-demo-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 32px; }
+ .quinn-demo-intro { padding-top: 14px; }
+ .quinn-demo-page .quinn-demo-intro h1 { font-size: 38px; }
+ .quinn-demo-lead { font-size: 16px; }
+ .quinn-demo-form { padding: 26px; }
+}
+@media (max-width: 767px) {
+ .quinn-demo-page .quinn-demo-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "form" "details"; gap: 32px; padding-block: 36px 48px; }
+ .quinn-demo-intro { padding-top: 0; }
+ .quinn-demo-page .quinn-demo-intro h1 { font-size: clamp(34px, 8.6vw, 42px); max-width: none; }
+ .quinn-demo-eyebrow { margin-bottom: 16px; }
+ .quinn-demo-lead { margin-top: 20px; max-width: 45ch; }
+ .quinn-demo-points { margin-top: 0; gap: 20px; }
+ .quinn-demo-person { margin-top: 24px; }
+ .quinn-demo-form { padding: 24px 20px; border-radius: 12px; }
+ .quinn-demo-page .quinn-demo-form h2 { font-size: 25px; }
+}

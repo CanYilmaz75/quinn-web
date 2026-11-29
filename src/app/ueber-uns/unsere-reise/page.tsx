@@ -37,16 +37,16 @@ const principles = [
 
 export default function JourneyPage() {
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader />
 
       <section className="quinn-container py-20 sm:py-28">
-        <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Unsere Reise</p>
+        <p className="text-xs font-semibold text-muted-foreground">Unsere Reise</p>
         <h1 className="mt-6 max-w-5xl text-[40px] font-bold leading-tight sm:text-[58px]">
           Warum Quinn entsteht.
         </h1>
-        <div className="mt-10 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-          <p className="text-2xl font-semibold leading-snug text-foreground">
+        <div className="mt-10 grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+          <p className="min-w-0 break-words text-2xl font-semibold leading-snug text-foreground">
             Pflegekräfte haben sich nicht für Dokumentationsnacharbeit entschieden.
           </p>
           <div className="space-y-5 text-base leading-8 text-secondary-foreground">
@@ -62,12 +62,12 @@ export default function JourneyPage() {
         </div>
       </section>
 
-      <section className="bg-[#F4F4F6] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="quinn-container">
-          <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Entwicklung</p>
+          <p className="text-xs font-semibold text-muted-foreground">Entwicklung</p>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {timeline.map((item) => (
-              <article key={item.year} className="rounded-2xl border border-border bg-white p-6">
+              <article key={item.year} className="border-t border-border bg-white py-6">
                 <p className="font-mono text-sm font-semibold text-[#1E6B72]">{item.year}</p>
                 <h2 className="mt-5 text-xl font-semibold text-foreground">{item.title}</h2>
                 <p className="mt-3 text-sm leading-7 text-secondary-foreground">{item.text}</p>
@@ -80,12 +80,12 @@ export default function JourneyPage() {
       <section className="quinn-container py-16 sm:py-20">
         <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Unsere Prinzipien</p>
+            <p className="text-xs font-semibold text-muted-foreground">Unsere Prinzipien</p>
             <h2 className="mt-5 quinn-h2">Klinische Stille mit menschlicher Wärme.</h2>
           </div>
           <div className="space-y-4">
             {principles.map((principle) => (
-              <div key={principle} className="rounded-2xl border border-border bg-white p-5 text-base font-medium text-foreground">
+              <div key={principle} className="border-t border-border bg-white py-5 text-base font-medium text-foreground">
                 {principle}
               </div>
             ))}
@@ -93,13 +93,13 @@ export default function JourneyPage() {
         </div>
       </section>
 
-      <section className="quinn-container pb-20 text-center">
-        <div className="rounded-[2rem] bg-[#102F33] p-10 text-white">
+      <section className="quinn-container pb-20">
+        <div className="border-t border-border pt-10 text-foreground">
           <h2 className="text-3xl font-semibold sm:text-5xl">Wir bauen Quinn mit Pflegeeinrichtungen, nicht an ihnen vorbei.</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#E8E8EC]">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-secondary-foreground">
             Der nächste Schritt sind Design-Partner, die Dokumentationsfälle, Sprache und Pilotmetriken mit uns schärfen.
           </p>
-          <Button asChild size="lg" className="mt-8 bg-white text-[#0A0A0F] hover:bg-[#F4F4F6]">
+          <Button asChild size="lg" className="mt-8">
             <Link href="/demo-buchen">Design-Partner werden</Link>
           </Button>
         </div>

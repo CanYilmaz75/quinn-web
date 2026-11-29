@@ -16,7 +16,7 @@ const copy = {
         ["SIS-Vorbereitung", "Angaben für die Themenfelder vorbereiten und fehlende Informationen klären. Die pflegefachliche Einschätzung bleibt bei der Fachkraft."],
         ["Im bestehenden Pflegesystem", "Geprüfte SIS-Abschnitte einzeln kopieren und gezielt übernehmen. Quinn ergänzt Ihre Pflegedokumentation, ersetzt aber keine Bewohnerakte."]
       ],
-      links: [["Pflegeheime", "/loesungen/pflegeheime"], ["Ambulante Pflege", "/loesungen/ambulante-pflege"], ["Träger & QM", "/loesungen/traeger-qm"], ["SIS-Aufnahme", "/anwendungen/sis-aufnahme"], ["Sprachdokumentation Pflege", "/anwendungen/sprachdokumentation-pflege"]],
+      links: [["Pflegeheime", "/loesungen/pflegeheime"], ["Ambulante Pflege", "/loesungen/ambulante-pflege"], ["Träger & QM", "/loesungen/traeger-qm"], ["SIS-Aufnahme", "/anwendungen/sis-aufnahme"], ["Schichtübergabe", "/anwendungen/schichtuebergabe"], ["Sprachdokumentation Pflege", "/anwendungen/sprachdokumentation-pflege"]],
       related: "Passend zu Ihrem Pflegealltag", closing: "Mit Ihrem Team beginnen", closingText: "In der Demo zeigen wir einen synthetischen Pflegefall. Gemeinsam klären wir Ihren Dokumentationsablauf, Rollen, Datenschutz und die manuelle Übernahme in Ihr Fachsystem."
     },
     medicine: {
@@ -40,7 +40,7 @@ const copy = {
         ["SIS preparation", "Prepare information for the SIS topic fields and clarify missing details. Professional nursing assessment remains with the care professional."],
         ["In your existing care system", "Copy reviewed SIS sections individually and transfer them where needed. Quinn complements your care documentation but does not replace resident records."]
       ],
-      links: [["Care homes", "/en/solutions/care-homes"], ["Home care", "/en/solutions/home-care"], ["Operators & QM", "/en/solutions/operators-quality-management"], ["SIS intake", "/en/use-cases/sis-intake"], ["Voice documentation for care", "/en/use-cases/voice-documentation-care"]],
+      links: [["Care homes", "/en/solutions/care-homes"], ["Home care", "/en/solutions/home-care"], ["Operators & QM", "/en/solutions/operators-quality-management"], ["SIS intake", "/en/use-cases/sis-intake"], ["Shift handover", "/en/use-cases/care-handover"], ["Voice documentation for care", "/en/use-cases/voice-documentation-care"]],
       related: "For your care setting", closing: "Start with your team", closingText: "In the demo, we show a synthetic care case. Together, we clarify your documentation workflow, roles, privacy and manual handoff into your existing system."
     },
     medicine: {
@@ -59,7 +59,7 @@ const copy = {
 
 export function SolutionHub({ locale, segment }: { locale: SiteLocale; segment: DocumentationSegment }) {
   const t = copy[locale][segment];
-  return <div className="min-h-screen bg-white text-foreground"><SiteHeader locale={locale} /><main>
+  return <div className="quinn-editorial-page min-h-screen bg-white text-foreground"><SiteHeader locale={locale} /><main>
     <section className="quinn-container py-16 sm:py-24"><p className="text-sm font-semibold text-[#1E6B72]">{t.label}</p><h1 className="mt-5 max-w-5xl whitespace-pre-line text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-6xl">{t.title}</h1><p className="mt-7 max-w-3xl text-lg leading-8 text-secondary-foreground">{t.intro}</p><div className="mt-8"><SegmentDemoLink locale={locale} segment={segment} source="seo-landing" /></div></section>
     <section className="quinn-container pb-16"><div className="grid gap-8 md:grid-cols-3">{t.sections.map(([title, text]) => <article key={title} className="border-t border-border pt-6"><h2 className="text-xl font-semibold">{title}</h2><p className="mt-4 text-base leading-7 text-secondary-foreground">{text}</p></article>)}</div></section>
     <ProductProofFlow locale={locale} segment={segment} />

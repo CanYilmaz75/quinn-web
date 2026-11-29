@@ -36,7 +36,7 @@ test("language targets use every existing route pair in both directions", () => 
 test("language switch preserves only controlled demo context", () => {
   const { buildLanguageHref } = load("src/lib/public-language.ts");
   for (const [path, locale, target] of [["/demo-buchen", "en", "/en/book-demo"], ["/en/book-demo", "de", "/demo-buchen"]]) {
-    for (const intent of ["sis", "pilot-pricing", "site-offer", "operator-scope"]) {
+    for (const intent of ["sis", "handover", "pilot-pricing", "site-offer", "operator-scope"]) {
       assert.equal(buildLanguageHref(path, locale, { intent, segment: "care" }), `${target}?intent=${intent}&segment=care`);
     }
     assert.equal(buildLanguageHref(path, locale, { intent: "unknown", segment: "bogus", email: "private" }), target);
@@ -65,7 +65,7 @@ for (const [route, locale] of [["demo-buchen", "de"], ["en/book-demo", "en"]]) {
       "@/components/layout/site-footer": { SiteFooter: "footer" },
       "./demo-booking-tool": { DemoBookingTool: "demo", EnglishDemoBookingTool: "demo" }
     }).default;
-    for (const [params, expected] of [[{ intent: "sis" }, "care"], [{ intent: "sis", segment: "medicine" }, "medicine"], [{ intent: "sis", segment: "general" }, ""], [{}, ""], [{ intent: "unknown" }, ""], [{ intent: "pilot-pricing" }, ""], [{ segment: "medicine" }, "medicine"]]) {
+    for (const [params, expected] of [[{ intent: "handover" }, "care"], [{ intent: "handover", segment: "general" }, ""], [{ intent: "handover", segment: "medicine" }, "medicine"], [{ intent: "sis" }, "care"], [{ intent: "sis", segment: "medicine" }, "medicine"], [{ intent: "sis", segment: "general" }, ""], [{}, ""], [{ intent: "unknown" }, ""], [{ intent: "pilot-pricing" }, ""], [{ segment: "medicine" }, "medicine"]]) {
       const tree = await page({ searchParams: Promise.resolve(params) });
       const form = nodes(tree).find(n => n.type === "demo");
       assert.equal(form.props.initialSegment, expected);

@@ -23,12 +23,12 @@ const useCases = [
 
 export default function UseCasesPage() {
   return (
-    <main>
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader locale="en" />
-      <section className="border-b border-border bg-quinn-warm py-16 sm:py-24">
+      <section className="border-b border-border bg-white py-16 sm:py-24">
         <div className="quinn-container max-w-5xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Use cases · Product and pilot phase</p>
-          <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[0.98] tracking-[-0.04em] text-foreground sm:text-[68px]">
+          <p className="text-xs font-semibold text-[#1E6B72]">Use cases · Product and pilot phase</p>
+          <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[0.98] text-foreground sm:text-[68px]">
             For organisations that want to keep existing specialist systems and simplify the work before them.
           </h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-secondary-foreground">
@@ -40,11 +40,11 @@ export default function UseCasesPage() {
       <section className="bg-white py-16 sm:py-24">
         <div className="quinn-container grid gap-5 md:grid-cols-2">
           {useCases.map(([title, text, Icon]) => (
-            <article key={title} className="rounded-[1.75rem] border border-[#E8E8EC] bg-white p-7 sm:p-8">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E7F1EE]">
+            <article key={title} className="border-t border-[#E8E8EC] bg-white py-7 sm:py-8">
+              <div className="flex h-12 w-12 items-center justify-center">
                 <Icon className="h-5 w-5 text-[#1E6B72]" />
               </div>
-              <h2 className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-foreground">{title}</h2>
+              <h2 className="mt-6 text-2xl font-semibold text-foreground">{title}</h2>
               <p className="mt-3 text-sm leading-7 text-secondary-foreground">{text}</p>
             </article>
           ))}

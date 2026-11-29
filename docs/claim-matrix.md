@@ -22,3 +22,7 @@ Gemeinsame Oberflächen: Homepage, Produktübersicht, Preise, Pilotprogramm, Upd
 ## Nicht zugesagt
 
 Automatische KIS-/PVS-/Pflegesystem-Integration, vollständige Erkennung aller Fehler, nachgewiesene Zeitersparnis, automatische klinische Entscheidungen, allgemeine rechtliche/DSGVO-Konformität oder breite Freigabe sämtlicher klinischer Einsatzfelder.
+
+## Erweiterte redaktionelle Homepage-Beispiele
+
+Pflege: sechs Pflegeprotokoll-Abschnitte aus einer synthetischen türkischen Aussage; Bewohnerangabe und Reaktion bleiben als Angaben gekennzeichnet. Weiteres Vorgehen ist ausdrücklich nicht dokumentiert. Medizin: trockener Husten, Dauer, nächtliche Verstärkung und angegebene bisherige Selbstmedikation werden aus einem synthetischen englischen Ausgangstext in deutsche Anamnese-Unterabschnitte sortiert. Nicht erfragtes Fieber bleibt offen. Diese Texte sind redaktionelle Illustrationen, keine live erzeugten Ergebnisse und kein Nachweis klinischer oder sprachlicher Validierung.

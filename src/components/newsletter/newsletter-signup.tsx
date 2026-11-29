@@ -20,7 +20,7 @@ const SIGNED_UP_KEY = "quinn_newsletter_signed_up_v1";
 const CONSENT_KEY = "quinn_cookie_consent_v1";
 const POPUP_DELAY_MS = 50_000;
 const SCROLL_THRESHOLD = 0.55;
-const POPUP_EXCLUDED_PATHS = new Set(["/demo-buchen", "/en/book-demo", "/preise", "/en/pricing", "/anwendungen/sis-aufnahme", "/en/use-cases/sis-intake"]);
+const POPUP_EXCLUDED_PATHS = new Set(["/demo-buchen", "/en/book-demo", "/preise", "/en/pricing", "/anwendungen/sis-aufnahme", "/en/use-cases/sis-intake", "/anwendungen/schichtuebergabe", "/en/use-cases/care-handover"]);
 
 const copy = {
   de: {

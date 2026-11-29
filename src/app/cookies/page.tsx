@@ -64,12 +64,12 @@ const iconCards = [
 ];
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">{children}</p>;
+  return <p className="text-xs font-semibold text-muted-foreground">{children}</p>;
 }
 
 export default function CookiesPage() {
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader />
 
       <section className="quinn-container py-16 sm:py-20">
@@ -89,9 +89,9 @@ export default function CookiesPage() {
             {iconCards.map((item) => {
               const Icon = item.icon;
               return (
-                <div key={item.label} className="rounded-lg border border-border bg-[#F4F4F6] p-5">
+                <div key={item.label} className="border-t border-border py-5">
                   <Icon className="h-4 w-4 text-foreground" />
-                  <p className="mt-4 text-xs font-semibold uppercase tracking-normal text-muted-foreground">
+                  <p className="mt-4 text-xs font-semibold text-muted-foreground">
                     {item.label}
                   </p>
                   <p className="mt-2 text-sm leading-6 text-secondary-foreground">{item.value}</p>
@@ -102,7 +102,7 @@ export default function CookiesPage() {
         </div>
       </section>
 
-      <section className="bg-[#F4F4F6] py-16 sm:py-20">
+      <section className="bg-white py-16 sm:py-20">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.72fr_1.28fr]">
           <div>
             <Eyebrow>Kategorien</Eyebrow>
@@ -110,7 +110,7 @@ export default function CookiesPage() {
               Welche Speicherung vorgesehen ist.
             </h2>
           </div>
-          <div className="overflow-hidden rounded-lg border border-border bg-white">
+          <div className="overflow-hidden border-t border-border bg-white">
             {cookieGroups.map((group) => (
               <div key={group.name} className="border-b border-border p-5 last:border-b-0">
                 <h3 className="text-xl font-semibold text-foreground">{group.name}</h3>

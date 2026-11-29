@@ -10,6 +10,8 @@ const staticRoutes = [
   "/en/product/review-quality",
   "/agb",
   "/anwendungen/sis-aufnahme",
+  "/anwendungen/schichtuebergabe",
+  "/en/use-cases/care-handover",
   "/anwendungen/sprachdokumentation-pflege",
   "/avv",
   "/cookies",

@@ -41,12 +41,12 @@ export default function ResearchPage() {
   const softwareJsonLd = buildSoftwareApplicationJsonLd("de");
 
   return (
-    <main className="min-h-screen bg-white text-foreground">
+    <main className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <script type="application/ld+json" data-label="JSON-LD" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareJsonLd) }} />
       <SiteHeader />
       <section className="quinn-container py-20 sm:py-28">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Auswertung</p>
-        <h1 className="mt-6 max-w-5xl text-[40px] font-semibold leading-tight tracking-[-0.03em] sm:text-[58px]">
+        <p className="text-xs font-semibold text-[#1E6B72]">Auswertung</p>
+        <h1 className="mt-6 max-w-5xl text-[40px] font-semibold leading-tight sm:text-[58px]">
           Woran Sie nach dem Pilot erkennen, ob Quinn zu Ihrem Team passt.
         </h1>
         <p className="mt-6 max-w-3xl text-lg leading-8 text-secondary-foreground">
@@ -65,10 +65,10 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="bg-[#FBFAF6] py-16">
+      <section className="bg-white py-16">
         <div className="quinn-container grid gap-4 sm:grid-cols-2">
           {principles.map((item) => (
-            <article key={item} className="rounded-2xl border border-[#E8E8EC] bg-white p-6 text-sm font-medium leading-7 text-foreground shadow-subtle">
+            <article key={item} className="border-t border-[#E8E8EC] bg-white py-6 text-sm font-medium leading-7 text-foreground">
               <ShieldCheck className="mb-4 h-5 w-5 text-[#1E6B72]" />
               {item}
             </article>
@@ -78,7 +78,7 @@ export default function ResearchPage() {
 
       <section className="quinn-container py-16 sm:py-24">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#1E6B72]">Was Ihr Team auswertet</p>
+          <p className="text-xs font-semibold text-[#1E6B72]">Was Ihr Team auswertet</p>
           <h2 className="mt-5 quinn-h2">Konkrete Kriterien für eine belastbare Entscheidung.</h2>
           <p className="mt-5 text-base leading-7 text-secondary-foreground">
             Die Auswertung verbindet Zeit, Qualität und Teamaufwand. Dadurch erkennen Sie nicht nur, ob Quinn schneller arbeitet, sondern ob die Dokumentation im Alltag verständlicher und besser prüfbar wird.
@@ -86,7 +86,7 @@ export default function ResearchPage() {
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {metrics.map((metric) => (
-            <article key={metric.label} className="rounded-3xl border border-[#E8E8EC] bg-white p-5 shadow-subtle">
+            <article key={metric.label} className="border-t border-[#E8E8EC] bg-white py-5">
               <BarChart3 className="h-5 w-5 text-[#1E6B72]" />
               <h3 className="mt-4 text-lg font-semibold text-foreground">{metric.label}</h3>
               <p className="mt-3 text-sm leading-7 text-secondary-foreground">{metric.description}</p>
@@ -95,19 +95,19 @@ export default function ResearchPage() {
         </div>
       </section>
 
-      <section className="bg-[#102F33] py-16 text-white sm:py-24">
+      <section className="bg-white py-16 text-foreground sm:py-24">
         <div className="quinn-container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E7F1EE]">Für Ihre Entscheidung</p>
-            <h2 className="mt-5 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl">Was am Ende eines Piloten klar sein sollte.</h2>
-            <p className="mt-5 text-base leading-7 text-white/75">
+            <p className="text-xs font-semibold text-secondary-foreground">Für Ihre Entscheidung</p>
+            <h2 className="mt-5 text-3xl font-semibold sm:text-5xl">Was am Ende eines Piloten klar sein sollte.</h2>
+            <p className="mt-5 text-base leading-7 text-secondary-foreground">
               Sie erhalten eine nachvollziehbare Grundlage für die Entscheidung, ob und in welchem Umfang Quinn zu Ihrem Team, Ihren Rollen und Ihrem Fachsystem passt.
             </p>
           </div>
           <div className="space-y-3">
             {decisionCriteria.map((item) => (
-              <div key={item} className="flex gap-3 rounded-2xl bg-white/10 p-4 text-sm leading-6 text-white/85">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#E7F1EE]" />
+              <div key={item} className="flex gap-3 p-4 text-sm leading-6 text-foreground">
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-foreground" />
                 {item}
               </div>
             ))}

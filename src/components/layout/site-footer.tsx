@@ -12,6 +12,8 @@ const columns: Array<{ title: string; links: Array<[string, Route]> }> = [
     links: [
       ["Übersicht", "/produkt/uebersicht"],
       ["Prüfung & Qualität", "/produkt/pruefung-qualitaet"],
+      ["SIS-Aufnahme", "/anwendungen/sis-aufnahme"],
+      ["Schichtübergabe", "/anwendungen/schichtuebergabe"],
       ["Preise", "/preise"]
     ]
   },
@@ -52,6 +54,8 @@ const englishColumns: Array<{ title: string; links: Array<[string, Route]> }> = 
     links: [
       ["Overview", "/en/product/overview"],
       ["Review & quality", "/en/product/review-quality"],
+      ["SIS intake", "/en/use-cases/sis-intake"],
+      ["Shift handover", "/en/use-cases/care-handover"],
       ["Pricing", "/en/pricing"]
     ]
   },
@@ -95,7 +99,7 @@ export function SiteFooter({ locale = "de" }: { locale?: SiteLocale }) {
   const legalColumnTitle = locale === "en" ? "Legal" : "Rechtliches";
 
   return (
-    <footer className="border-t border-border bg-white">
+    <footer className="quinn-site-footer border-t border-border bg-white">
       <div className="quinn-container">
         <div className="py-10">
           <NewsletterSignup locale={locale} />

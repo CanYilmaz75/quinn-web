@@ -256,7 +256,7 @@ function PageShell({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-white text-foreground">
+    <div className="quinn-editorial-page min-h-screen bg-white text-foreground">
       <SiteHeader locale={locale} />
       <main className="[overflow-wrap:anywhere]">{children}</main>
       <SiteFooter locale={locale} />
@@ -277,7 +277,7 @@ function TextLink({
       href={href as Route}
       className={
         primary
-          ? "inline-flex min-h-12 items-center justify-center rounded-lg bg-[#1E6B72] px-5 py-3 text-center font-medium text-white hover:bg-[#174F55]"
+          ? "taste-button"
           : "inline-flex min-h-12 items-center py-3 font-medium text-[#1E6B72] underline decoration-[#B7CEC7] underline-offset-4 hover:decoration-current"
       }
     >
@@ -414,7 +414,7 @@ export function ProductOverview({ locale }: { locale: Locale }) {
                   “{p.input}”
                 </blockquote>
               </figure>
-              <div className="mt-7 rounded-xl border border-border p-5 sm:p-6">
+              <div className="quinn-document mt-7">
                 <p className="text-xs text-muted-foreground">{t.draft}</p>
                 <h4 className="mt-3 text-base font-semibold">{p.document}</h4>
                 <p className={body}>{p.text}</p>

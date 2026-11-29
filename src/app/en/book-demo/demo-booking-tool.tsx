@@ -42,7 +42,7 @@ const workflows = [
   "Another documentation-adjacent workflow"
 ];
 
-export function EnglishDemoBookingTool({ initialInterest = "", initialSegment = "", heading = "Discuss your demo directly with the founder." }: { initialInterest?: string; initialSegment?: DemoSegment; heading?: string }) {
+export function EnglishDemoBookingTool({ initialInterest = "", initialSegment = "", heading = "Request a demo" }: { initialInterest?: string; initialSegment?: DemoSegment; heading?: string }) {
   const [form, setForm] = useState<DemoForm>(() => createInitialForm(initialInterest, initialSegment));
   const [submitted, setSubmitted] = useState(false);
   const [status, setStatus] = useState<"idle" | "submitting" | "error">("idle");
@@ -92,8 +92,8 @@ export function EnglishDemoBookingTool({ initialInterest = "", initialSegment = 
 
   if (submitted) {
     return (
-      <div className="rounded-[20px] border border-[#D7D2CC] bg-white p-6 shadow-[0_18px_48px_rgba(10,10,15,0.06)] sm:p-8">
-        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[#E7F1EE]">
+      <div className="quinn-demo-form quinn-demo-success">
+        <div className="flex h-12 w-12 items-center justify-center">
           <Check className="h-5 w-5 text-[#1E6B72]" />
         </div>
         <h2 className="mt-6 text-3xl font-semibold leading-tight text-foreground">Request received.</h2>
@@ -108,21 +108,14 @@ export function EnglishDemoBookingTool({ initialInterest = "", initialSegment = 
   }
 
   return (
-    <div className="min-w-0 w-full justify-self-end rounded-[20px] border border-[#D7D2CC] bg-white px-5 py-6 shadow-[0_18px_48px_rgba(10,10,15,0.06)] sm:px-7 sm:py-7 lg:max-w-[560px] lg:px-8 lg:py-8">
-      <div className="flex items-center justify-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#E7F1EE] text-xs font-semibold text-[#1E6B72]">CY</div>
-        <div>
-          <p className="text-sm font-semibold text-foreground">Can Yilmaz</p>
-          <p className="text-xs text-secondary-foreground">Founder of Quinn Health</p>
-        </div>
-      </div>
-      <h2 className="mx-auto mt-5 max-w-xl text-center font-serif text-[24px] font-semibold leading-[1.08] text-foreground sm:text-[28px] lg:text-[30px]">
+    <div className="quinn-demo-form">
+      <h2 className="quinn-demo-form-title">
         {heading}
       </h2>
-      <p className="mx-auto mt-3 max-w-lg text-center text-sm leading-6 text-secondary-foreground">
+      <p className="quinn-demo-form-note">
         In a 15-minute call, you will see a fictional product flow and clarify whether Quinn fits your workflow.
       </p>
-      <p className="mx-auto mt-2 max-w-lg text-center text-xs leading-5 text-muted-foreground">
+      <p className="quinn-demo-data-note">
         Please enter no real resident, patient or health data. Target: a personal reply within two business days.
       </p>
 

@@ -47,6 +47,22 @@ const enGuardrails = [
 
 export const publicSitePages: PublicPage[] = [
   {
+    locale: "de", slug: "/anwendungen/schichtuebergabe" as Route,
+    title: "Schichtübergabe vorbereiten mit Quinn",
+    description: "Gesprochene Übergabenotizen als prüfbares Pflegeprotokoll vorbereiten. Beobachtungen, Maßnahmen und offene Punkte festhalten, fachlich prüfen und manuell übernehmen.",
+    primaryKeyword: "Schichtübergabe Pflege KI", secondaryKeywords: ["Übergabeprotokoll Pflege", "Schichtübergabe vorbereiten"],
+    primaryCta: "Übergabe-Demo anfragen", secondaryCta: "SIS-Aufnahme ansehen", status: "live",
+    positioning: "prüfbare Übergabevorbereitung aus bereitgestellten Angaben, keine automatische Stationsübersicht", riskGuardrails: deGuardrails
+  },
+  {
+    locale: "en", slug: "/en/use-cases/care-handover" as Route,
+    title: "Prepare nursing shift handovers with Quinn",
+    description: "Prepare spoken handover notes as a reviewable care protocol. Capture observations, actions and open points, review professionally and transfer manually.",
+    primaryKeyword: "AI nursing shift handover preparation", secondaryKeywords: ["care handover notes", "reviewable handover protocol"],
+    primaryCta: "Request a handover demo", secondaryCta: "Explore SIS intake", status: "live",
+    positioning: "reviewable handover preparation from supplied information, not an automatic ward overview", riskGuardrails: enGuardrails
+  },
+  {
     locale: "de",
     slug: "/" as Route,
     title: "Quinn | KI-Dokumentation für Pflege und Medizin",
@@ -307,6 +323,7 @@ export const publicMetadataPages = {
 } as const;
 
 export const publicSeoPairs = [
+  ["/anwendungen/schichtuebergabe", "/en/use-cases/care-handover"],
   ["/produkt/pruefung-qualitaet", "/en/product/review-quality"],
   ["/", "/en"],
   ["/agb", "/en/terms"],

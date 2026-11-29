@@ -14,11 +14,11 @@ const pillarLinks = {
 };
 const menus = {
   de: [
-    { label: "Produkt", items: [{ label: "Übersicht", href: "/produkt/uebersicht" }, { label: "Prüfung & Qualität", href: "/produkt/pruefung-qualitaet" }, { label: "Preise", href: "/preise" }] },
+    { label: "Produkt", items: [{ label: "Übersicht", href: "/produkt/uebersicht" }, { label: "Prüfung & Qualität", href: "/produkt/pruefung-qualitaet" }, { label: "SIS-Aufnahme", href: "/anwendungen/sis-aufnahme" }, { label: "Schichtübergabe", href: "/anwendungen/schichtuebergabe" }, { label: "Preise", href: "/preise" }] },
     { label: "Ressourcen", items: [{ label: "Einsatzbereiche", href: "/kunden" }, { label: "Pilotprogramm", href: "/pilotprogramm" }, { label: "Updates", href: "/updates" }, { label: "Forschung", href: "/forschung" }, { label: "Über uns", href: "/ueber-uns" }] }
   ],
   en: [
-    { label: "Product", items: [{ label: "Overview", href: "/en/product/overview" }, { label: "Review & quality", href: "/en/product/review-quality" }, { label: "Pricing", href: "/en/pricing" }] },
+    { label: "Product", items: [{ label: "Overview", href: "/en/product/overview" }, { label: "Review & quality", href: "/en/product/review-quality" }, { label: "SIS intake", href: "/en/use-cases/sis-intake" }, { label: "Shift handover", href: "/en/use-cases/care-handover" }, { label: "Pricing", href: "/en/pricing" }] },
     { label: "Resources", items: [{ label: "Use cases", href: "/en/customers" }, { label: "Pilot program", href: "/en/pilot-program" }, { label: "Updates", href: "/en/updates" }, { label: "Research", href: "/en/research" }, { label: "About", href: "/en/about" }] }
   ]
 };
@@ -34,7 +34,7 @@ function DesktopMenu({ menu }: { menu: { label: string; items: NavLink[] } }) {
 export function SiteHeader({ locale = "de", demoContext }: { locale?: SiteHeaderLocale; demoContext?: DemoLanguageContext }) {
   const t = locale === "de" ? { home: "Quinn Startseite", nav: "Hauptnavigation", login: "Einloggen", demo: "Demo anfragen", open: "Menü öffnen", close: "Menü schließen" } : { home: "Quinn homepage", nav: "Main navigation", login: "Login", demo: "Request a demo", open: "Open menu", close: "Close menu" };
   const activeMenus = menus[locale];
-  return <div className="sticky top-0 z-30 border-b border-border bg-white">
+  return <div className="quinn-site-header sticky top-0 z-30 border-b border-border bg-white">
     <header className="quinn-container flex min-h-[76px] items-center justify-between gap-4">
       <Link href={locale === "de" ? "/" : "/en"} aria-label={t.home} className="inline-flex min-h-11 items-center"><span className="text-xl font-semibold tracking-[-0.04em] text-[#0A0A0F]">Quinn</span></Link>
       <nav className="hidden items-center gap-1 lg:flex" aria-label={t.nav}>
