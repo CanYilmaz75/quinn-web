@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { guideAlternates, guideArticles, guideHref, guidePath } from "@/content/guide";
 import { publicSeoPairs, publicSitePages, siteUrl } from "@/content/public-site";
 
 const staticRoutes = [
@@ -69,7 +70,17 @@ function languageAlternates(path: string) {
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = Array.from(new Set([...publicSitePages.map((page) => page.slug), ...staticRoutes]));
 
-  return paths.map((path) => ({
+  const guidePages = guideArticles.map(({ slug, updated }) => ({ path: guideHref(slug) as string, updated }));
+  const guideUpdated = guidePages.map(({ updated }) => updated).sort().at(-1)!;
+  const guide: MetadataRoute.Sitemap = [{ path: guidePath, updated: guideUpdated }, ...guidePages].map(({ path, updated }) => ({
+    url: `${siteUrl}${path}`,
+    lastModified: new Date(updated),
+    changeFrequency: "monthly",
+    priority: 0.6,
+    alternates: { languages: guideAlternates(path).languages }
+  }));
+
+  const pages: MetadataRoute.Sitemap = paths.map((path) => ({
     url: `${siteUrl}${path}`,
     lastModified: new Date("2026-06-13T00:00:00.000Z"),
     changeFrequency: path === "/" || path === "/en" ? "weekly" : "monthly",
@@ -78,4 +89,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages: languageAlternates(path) ?? { [path.startsWith("/en") ? "en" : "de"]: `${siteUrl}${path}` }
     }
   }));
+
+  return [...pages, ...guide];
 }

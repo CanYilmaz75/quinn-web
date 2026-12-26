@@ -28,6 +28,7 @@ const columns: Array<{ title: string; links: Array<[string, Route]> }> = [
     title: "Ressourcen",
     links: [
       ["Einsatzbereiche", "/kunden"],
+      ["Ratgeber", "/ratgeber"],
       ["Updates", "/updates"],
       ["Auswertung", "/forschung"]
     ]
