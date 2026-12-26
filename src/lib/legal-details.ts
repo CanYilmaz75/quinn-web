@@ -5,13 +5,11 @@ export const legalDetails = {
   email: "can@quinnhealth.de",
   phoneDisplay: "+49 176 81748167",
   phoneHref: "+4917681748167",
-  addressPendingDe:
-    "Die ladungsfähige Geschäftsanschrift wird derzeit festgelegt und vor Aufnahme des Geschäftsbetriebs ergänzt.",
-  addressPendingEn:
-    "The serviceable business address is currently being determined and will be added before business operations begin.",
+  address: "Lindenstraße 2, 35606 Solms",
+  addressEn: "Lindenstraße 2, 35606 Solms, Germany",
   registerDe: "Nicht im Handelsregister eingetragen.",
   registerEn: "Not entered in the commercial register.",
   privacyContact: "can@quinnhealth.de",
-  lastUpdatedDe: "Juli 2026",
-  lastUpdatedEn: "July 2026"
+  lastUpdatedDe: "Dezember 2026",
+  lastUpdatedEn: "December 2026"
 } as const;

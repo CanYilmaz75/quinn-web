@@ -413,7 +413,8 @@ test("public legal pages use confirmed operator details without uncontrolled go-
   assert.match(legalDetails, /can@quinnhealth\.de/);
   assert.match(legalDetails, /\+49 176 81748167/);
   assert.match(legalDetails, /Nicht im Handelsregister eingetragen/);
-  assert.match(legalDetails, /ladungsfähige Geschäftsanschrift wird derzeit festgelegt/);
+  assert.match(legalDetails, /Lindenstraße 2, 35606 Solms/);
+  assert.doesNotMatch(legalDetails + legalPages, /addressPending|Aufnahme des Geschäftsbetriebs|before business operations begin/);
   assert.doesNotMatch(legalPages, /quinn\.example/i);
   assert.doesNotMatch(legalPages, /\[(?:Quinn|kontakt|datenschutz|E-Mail|Strasse|Straße|Street|Enter|enter)/i);
   assert.doesNotMatch(legalPages, /before go-live|vor Go-live|before productive use|vor produktiver Nutzung/i);

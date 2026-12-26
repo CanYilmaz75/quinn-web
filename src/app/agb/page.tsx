@@ -29,7 +29,7 @@ const terms = [
   {
     title: "2. Vertragspartner",
     body:
-      `Vertragspartner ist ${legalDetails.providerName}. ${legalDetails.addressPendingDe} Kunden handeln durch ihre vertretungsberechtigten Personen oder autorisierte Administratoren.`
+      `Vertragspartner ist ${legalDetails.providerName}, ${legalDetails.address}. Kunden handeln durch ihre vertretungsberechtigten Personen oder autorisierte Administratoren.`
   },
   {
     title: "3. Leistungsgegenstand",

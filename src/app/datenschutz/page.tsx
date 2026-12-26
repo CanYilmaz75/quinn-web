@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const quickFacts = [
   {
     label: "Verantwortlicher",
-    value: `${legalDetails.providerName}; ${legalDetails.addressPendingDe} Kontakt: ${legalDetails.email}`,
+    value: `${legalDetails.providerName}, ${legalDetails.address}. Kontakt: ${legalDetails.email}`,
     icon: UserCheck
   },
   {
@@ -40,7 +40,7 @@ const privacySections = [
   {
     title: "1. Verantwortlicher",
     body:
-      `Verantwortlich für diese Website und die Quinn-Anwendung ist ${legalDetails.providerName}. ${legalDetails.addressPendingDe} Kontakt: ${legalDetails.email}, ${legalDetails.phoneDisplay}.`
+      `Verantwortlich für diese Website und die Quinn-Anwendung ist ${legalDetails.providerName}, ${legalDetails.address}. Kontakt: ${legalDetails.email}, ${legalDetails.phoneDisplay}.`
   },
   {
     title: "2. Datenschutzkontakt",
