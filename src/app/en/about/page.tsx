@@ -27,7 +27,7 @@ export default function AboutPage() {
       <SiteHeader locale="en" />
       <section className="border-b border-border bg-white py-16 sm:py-24">
         <div className="quinn-container max-w-5xl">
-          <p className="text-xs font-semibold text-[#1E6B72]">Founder-led · Product and pilot phase</p>
+          <p className="text-xs font-semibold text-[#1E6B72]">Built by the founder · Now available in the pilot program</p>
           <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[0.98] text-foreground sm:text-[68px]">
             Quinn is built directly by Can Yilmaz.
           </h1>
