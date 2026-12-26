@@ -12,5 +12,5 @@ export async function POST(request: Request) {
     return Response.json({ error: "Ungültige Demo-Anfrage." }, { status: 400 });
   }
 
-  return forwardMarketingRequest("/api/demo-requests", parsed.data);
+  return forwardMarketingRequest("/api/demo-requests", parsed.data, request);
 }

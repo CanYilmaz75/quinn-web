@@ -27,6 +27,8 @@ NEXT_PUBLIC_APP_URL=https://app.quinnhealth.de
 QUINN_APP_URL=https://app.quinnhealth.de
 ```
 
+In Produktion ist `MARKETING_PROXY_SECRET` gesetzt (gleicher Wert wie im App-Projekt). Damit gibt der Proxy die Besucher-IP für das Rate-Limit der App weiter; ohne gültiges Secret ignoriert die App sie.
+
 Login und Marketing-Proxy sind bewusst auf `https://app.quinnhealth.de` festgelegt; die oben genannten historischen Variablen überschreiben diese Grenze nicht. Im Browser befinden sich keine Supabase-Service-Role- oder AI-Schlüssel.
 
 ## Staging → Produktion

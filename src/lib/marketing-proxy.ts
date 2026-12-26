@@ -19,13 +19,25 @@ export async function readMarketingJson(request: Request) {
   }
 }
 
-export async function forwardMarketingRequest(path: "/api/demo-requests" | "/api/newsletter", payload: unknown) {
+// The app limits requests per visitor. It trusts this address only with the shared secret.
+function visitorHeaders(request: Request): Record<string, string> {
+  const secret = process.env.MARKETING_PROXY_SECRET;
+  const clientIp = request.headers.get("x-real-ip");
+  return secret && clientIp ? { "x-quinn-client-ip": clientIp, "x-quinn-proxy-secret": secret } : {};
+}
+
+export async function forwardMarketingRequest(
+  path: "/api/demo-requests" | "/api/newsletter",
+  payload: unknown,
+  request: Request
+) {
   try {
     const response = await fetch(`${appUrl}${path}`, {
       method: "POST",
       headers: {
         "content-type": "application/json",
-        "user-agent": "quinn-web/1.0"
+        "user-agent": "quinn-web/1.0",
+        ...visitorHeaders(request)
       },
       body: JSON.stringify(payload),
       cache: "no-store",

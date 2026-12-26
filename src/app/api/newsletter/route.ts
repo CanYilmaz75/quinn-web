@@ -23,5 +23,5 @@ export async function POST(request: Request) {
     return Response.json({ error: "Ungültige Newsletter-Anmeldung." }, { status: 400 });
   }
 
-  return forwardMarketingRequest("/api/newsletter", parsed.data);
+  return forwardMarketingRequest("/api/newsletter", parsed.data, request);
 }
