@@ -29,7 +29,7 @@ const terms = [
   {
     title: "2. Contracting party",
     body:
-      `The contracting party is ${legalDetails.providerNameEn}. ${legalDetails.addressPendingEn} Customers act through their authorised representatives or authorised administrators.`
+      `The contracting party is ${legalDetails.providerNameEn}, ${legalDetails.addressEn}. Customers act through their authorised representatives or authorised administrators.`
   },
   {
     title: "3. Subject matter of the service",

@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const companyDetails = [
   { label: "Provider", value: legalDetails.providerNameEn },
   { label: "Owner", value: legalDetails.owner },
-  { label: "Address", value: legalDetails.addressPendingEn },
+  { label: "Address", value: legalDetails.addressEn },
   { label: "Register entry", value: legalDetails.registerEn }
 ];
 
@@ -28,7 +28,7 @@ const contactDetails = [
 const legalSections = [
   {
     title: "Responsible for the content",
-    body: `${legalDetails.owner}; address as stated for the provider. ${legalDetails.addressPendingEn}`
+    body: `${legalDetails.owner}, ${legalDetails.addressEn}`
   },
   {
     title: "Consumer dispute resolution",
@@ -72,8 +72,7 @@ export default function LegalNoticePage() {
             <Eyebrow>Provider identification</Eyebrow>
             <h1 className="mt-5 quinn-h2">Legal notice</h1>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              Provider information for this website. Quinn Health is currently being built by Can Yilmaz. The serviceable
-              business address is still being determined and will be added before business operations begin.
+              Provider information for this website.
             </p>
             <p className="mt-6 text-sm text-muted-foreground">Last updated: {legalDetails.lastUpdatedEn}</p>
           </div>
@@ -122,8 +121,7 @@ export default function LegalNoticePage() {
             <Eyebrow>Notes</Eyebrow>
             <h2 className="mt-5 quinn-h2">Transparency and responsibility.</h2>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              These details reflect the current provider status. The serviceable address remains expressly open until it
-              is determined; external legal review of the final version is still pending.
+              These details reflect the current provider status. External legal review of the final version is still pending.
             </p>
           </div>
 

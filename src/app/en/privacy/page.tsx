@@ -14,14 +14,14 @@ export const metadata: Metadata = {
 };
 
 const quickFacts = [
-  { label: "Controller", value: `${legalDetails.providerNameEn}; ${legalDetails.addressPendingEn} Contact: ${legalDetails.email}`, icon: UserCheck },
+  { label: "Controller", value: `${legalDetails.providerNameEn}, ${legalDetails.addressEn}. Contact: ${legalDetails.email}`, icon: UserCheck },
   { label: "Privacy contact", value: legalDetails.privacyContact, icon: LockKeyhole },
   { label: "Hosting and auth", value: "Supabase, server-side application, protected organisation areas", icon: Database },
   { label: "AI processing", value: "OpenAI API for transcription, structuring and draft support", icon: FileText }
 ];
 
 const privacySections = [
-  ["1. Controller", `The controller for this website and the Quinn application is ${legalDetails.providerNameEn}. ${legalDetails.addressPendingEn} Contact: ${legalDetails.email}, ${legalDetails.phoneDisplay}.`],
+  ["1. Controller", `The controller for this website and the Quinn application is ${legalDetails.providerNameEn}, ${legalDetails.addressEn}. Contact: ${legalDetails.email}, ${legalDetails.phoneDisplay}.`],
   ["2. Privacy contact", `For privacy questions, contact Can Yilmaz at ${legalDetails.privacyContact}. A separate data protection officer has not currently been appointed.`],
   ["3. Processed data", "We process account data, organisation data, roles and permissions, team memberships, logging, security data, billing information and content entered in consultation, care or healthcare workflows. This can include audio, transcripts, free text, documentation drafts, SIS-related content and export data."],
   ["4. Special categories of personal data", "In customer use, Quinn may process health data and care-related information. This requires an appropriate legal basis, clear role allocation and contractual rules between customer and provider."],

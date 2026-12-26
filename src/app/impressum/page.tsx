@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 const companyDetails = [
   { label: "Anbieter", value: legalDetails.providerName },
   { label: "Inhaber", value: legalDetails.owner },
-  { label: "Anschrift", value: legalDetails.addressPendingDe },
+  { label: "Anschrift", value: legalDetails.address },
   { label: "Registereintrag", value: legalDetails.registerDe }
 ];
 
@@ -28,7 +28,7 @@ const contactDetails = [
 const legalSections = [
   {
     title: "Verantwortlich für den Inhalt",
-    body: `${legalDetails.owner}; Anschrift wie beim Anbieter. ${legalDetails.addressPendingDe}`
+    body: `${legalDetails.owner}, ${legalDetails.address}`
   },
   {
     title: "Verbraucherstreitbeilegung",
@@ -72,8 +72,7 @@ export default function ImpressumPage() {
             <Eyebrow>Anbieterkennzeichnung</Eyebrow>
             <h1 className="mt-5 quinn-h2">Impressum</h1>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              Anbieterinformationen für diese Website. Quinn Health wird derzeit von Can Yilmaz aufgebaut. Die
-              ladungsfähige Geschäftsanschrift befindet sich noch in Klärung und wird vor Aufnahme des Geschäftsbetriebs ergänzt.
+              Anbieterinformationen für diese Website.
             </p>
             <p className="mt-6 text-sm text-muted-foreground">Stand: {legalDetails.lastUpdatedDe}</p>
           </div>
@@ -122,8 +121,7 @@ export default function ImpressumPage() {
             <Eyebrow>Hinweise</Eyebrow>
             <h2 className="mt-5 quinn-h2">Transparenz und Verantwortlichkeit.</h2>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              Diese Angaben bilden den aktuellen Betreiberstand ab. Die ladungsfähige Anschrift bleibt bis zur
-              Festlegung ausdrücklich offen; eine externe rechtliche Prüfung der finalen Fassung steht weiterhin aus.
+              Diese Angaben bilden den aktuellen Betreiberstand ab. Eine externe rechtliche Prüfung der finalen Fassung steht weiterhin aus.
             </p>
           </div>
 
