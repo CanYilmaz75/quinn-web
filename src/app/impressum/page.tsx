@@ -121,7 +121,7 @@ export default function ImpressumPage() {
             <Eyebrow>Hinweise</Eyebrow>
             <h2 className="mt-5 quinn-h2">Transparenz und Verantwortlichkeit.</h2>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              Diese Angaben bilden den aktuellen Betreiberstand ab. Eine externe rechtliche Prüfung der finalen Fassung steht weiterhin aus.
+              Diese Angaben bilden den aktuellen Betreiberstand ab.
             </p>
           </div>
 

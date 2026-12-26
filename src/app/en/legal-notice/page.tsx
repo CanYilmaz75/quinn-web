@@ -121,7 +121,7 @@ export default function LegalNoticePage() {
             <Eyebrow>Notes</Eyebrow>
             <h2 className="mt-5 quinn-h2">Transparency and responsibility.</h2>
             <p className="mt-5 text-base leading-7 text-secondary-foreground">
-              These details reflect the current provider status. External legal review of the final version is still pending.
+              These details reflect the current provider status.
             </p>
           </div>
 
