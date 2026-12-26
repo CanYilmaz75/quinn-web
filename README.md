@@ -44,6 +44,12 @@ Die öffentlichen DE/EN-Oberflächen aus `quinn-web-staging` werden selektiv üb
 
 Verfügbare Sicherheitspatches wurden aktualisiert. Die öffentliche Formularvalidierung nutzt Zod 4 mit Regressionstests für Normalisierung, Pflichtfelder, Einwilligung und serialisierbare Fehler. Vollständiger und produktionsbezogener Audit müssen ohne Abschwächung der CI-Schranke geprüft werden.
 
+## Ratgeber
+
+`/ratgeber` enthält deutschsprachige Fachbeiträge. Alle Texte liegen in `src/content/guide.ts`; ein neuer Eintrag erzeugt Seite, Metadaten, strukturierte Daten, Übersicht und Sitemap-Eintrag. Die Beiträge sind über Footer und Sitemap erreichbar und stehen bewusst nicht in der Hauptnavigation.
+
+Inhalte müssen für Besucher sichtbar und eigenständig nützlich sein (keine versteckten Texte). Rechtliche und fachliche Aussagen an Primärquellen prüfen und bei Änderungen `updated` anpassen.
+
 ## Qualitätsprüfungen
 
 ```bash

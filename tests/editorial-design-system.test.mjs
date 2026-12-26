@@ -14,7 +14,7 @@ test('product and solution families opt into shared editorial design',()=>{
 });
 test('all public route templates use editorial shell or the approved homepage',()=>{
  function walk(path){return readdirSync(new URL('../'+path,import.meta.url),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path+'/'+e.name):e.name==='page.tsx'?[path+'/'+e.name]:[])}
- for(const file of walk('src/app')){if(file==='src/app/staging/page.tsx')continue;assert.match(read(file),/quinn-editorial-page|EqualPillarLanding|SeoLandingPage|SolutionHub|ProductOverview|ProductReview|CareUseCase/,file)}
+ for(const file of walk('src/app')){if(file==='src/app/staging/page.tsx')continue;assert.match(read(file),/quinn-editorial-page|EqualPillarLanding|SeoLandingPage|SolutionHub|ProductOverview|ProductReview|CareUseCase|GuideHub|GuideArticlePage/,file)}
  for(const file of ['src/app/demo-buchen/page.tsx','src/app/en/book-demo/page.tsx','src/app/demo-buchen/demo-booking-tool.tsx','src/app/en/book-demo/demo-booking-tool.tsx'])assert.doesNotMatch(read(file),/font-serif/);
 });
 test('journey intro has a shrinkable single mobile grid track',()=>{

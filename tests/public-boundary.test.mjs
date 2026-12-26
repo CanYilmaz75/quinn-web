@@ -429,8 +429,9 @@ test("sitemap explicitly covers every public page route", () => {
       return relative || "/";
     });
 
-  assert.equal(routes.length, 50);
-  for (const route of routes) {
+  assert.equal(routes.length, 52);
+  // Guide routes come from the content list, see guide.test.mjs.
+  for (const route of routes.filter((entry) => !entry.startsWith("/ratgeber"))) {
     assert.equal(sitemap.includes(`"${route}"`), true, `${route} fehlt in der Sitemap`);
   }
 });
