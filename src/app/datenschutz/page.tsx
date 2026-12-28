@@ -25,82 +25,73 @@ const quickFacts = [
     icon: LockKeyhole
   },
   {
-    label: "Hosting und Auth",
-    value: "Supabase, serverseitige Anwendung, geschützte Organisationsbereiche",
+    label: "Betrieb und Datenbank",
+    value: "Vercel und Supabase, Region Frankfurt",
     icon: Database
   },
   {
     label: "KI-Verarbeitung",
-    value: "OpenAI API für Transkription, Strukturierung und Entwurfsunterstuetzung",
+    value: "OpenAI für Transkription und Entwürfe, derzeit nicht auf die EU beschränkt",
     icon: FileText
   }
 ];
 
 const privacySections = [
   {
-    title: "1. Verantwortlicher",
-    body:
-      `Verantwortlich für diese Website und die Quinn-Anwendung ist ${legalDetails.providerName}, ${legalDetails.address}. Kontakt: ${legalDetails.email}, ${legalDetails.phoneDisplay}.`
+    title: `1. Verantwortlicher`,
+    body: `Verantwortlich für diese Website, für Nutzerkonten und für die Kundenverwaltung ist ${legalDetails.providerName}, ${legalDetails.address}. Kontakt: ${legalDetails.email}, ${legalDetails.phoneDisplay}. Datenschutzfragen beantwortet Can Yilmaz unter ${legalDetails.privacyContact}. Ein Datenschutzbeauftragter ist derzeit nicht benannt.`
   },
   {
-    title: "2. Datenschutzkontakt",
-    body:
-      `Bei Datenschutzfragen erreichen Sie Can Yilmaz unter ${legalDetails.privacyContact}. Ein gesonderter Datenschutzbeauftragter ist derzeit nicht benannt.`
+    title: `2. Inhalte aus Pflege und Medizin`,
+    body: `Für Aufnahmen, Transkripte, Berichte und SIS ist die Einrichtung oder Praxis verantwortlich, die Quinn einsetzt. Quinn verarbeitet diese Inhalte in ihrem Auftrag nach Art. 28 DSGVO. Betroffene Personen wenden sich deshalb zuerst an ihre Einrichtung oder Praxis. Die Hinweise zur Anwendung beschreiben, was dabei technisch geschieht.`
   },
   {
-    title: "3. Verarbeitete Daten",
-    body:
-      "Wir verarbeiten insbesondere Accountdaten, Organisationsdaten, Rollen und Rechte, Teammitgliedschaften, Protokollierung, Sicherheitsdaten, Abrechnungsinformationen sowie Inhalte, die Nutzer in Beratungs-, Pflege- oder Versorgungsablaeufen erfassen. Dazu können Audio, Transkripte, Freitext, Dokumentationsentwuerfe, SIS-nahe Inhalte und Exportdaten gehoeren. Einrichtungen können mit Pseudonyme arbeiten, wenn Klarnamen nicht erforderlich sind."
+    title: `3. Besuch der Website`,
+    body: `Beim Aufruf verarbeitet unser Hosting-Anbieter Vercel technisch notwendige Daten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browserangaben, um die Website auszuliefern und zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Vercel Web Analytics wird nur mit Einwilligung geladen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Einwilligung kann jederzeit für die Zukunft widerrufen werden.`
   },
   {
-    title: "4. Besondere Kategorien personenbezogener Daten",
-    body:
-      "Quinn kann im Kundeneinsatz Gesundheitsdaten und pflegebezogene Informationen verarbeiten. Diese Verarbeitung setzt eine passende Rechtsgrundlage, klare Rollenverteilung und vertragliche Regelungen zwischen Kunde und Anbieter voraus."
+    title: `4. Demo-Anfrage`,
+    body: `Bei einer Anfrage verarbeiten wir Name, E-Mail-Adresse, Organisation und Anliegen sowie freiwillige Angaben wie Telefonnummer, Teamgröße und Land. Rechtsgrundlage sind vorvertragliche Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO) oder unser berechtigtes Interesse, Anfragen zu beantworten (lit. f). Die Anfrage wird bei Supabase gespeichert und uns per E-Mail über Google zugestellt. Bitte senden Sie über das Formular keine Gesundheitsdaten.`
   },
   {
-    title: "5. Zwecke der Verarbeitung",
-    body:
-      "Die Daten werden verarbeitet, um Nutzer zu authentifizieren, Organisationen zu verwalten, Dokumentationsabläufe bereitzustellen, Audio und Texte in prüfbare Entwürfe zu überführen, Freigaben und Exporte nachvollziehbar zu protokollieren, Support zu leisten, Sicherheit zu überwachen und Abrechnung zu ermöglichen."
+    title: `5. Newsletter`,
+    body: `Für den Newsletter verarbeiten wir Ihre E-Mail-Adresse und die Stelle der Anmeldung auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können die Einwilligung jederzeit per E-Mail an uns widerrufen. Danach verwenden wir die Adresse nicht mehr für den Newsletter.`
   },
   {
-    title: "6. Rechtsgrundlagen",
-    body:
-      "Je nach Nutzung erfolgt die Verarbeitung auf Grundlage von Vertragserfuellung, berechtigten Interessen, gesetzlichen Pflichten, Einwilligungen oder, bei Gesundheitsdaten, einer gesondert zu pruefenden Grundlage nach Art. 9 DSGVO. Kunden bleiben für ihre eigene fachliche und rechtliche Nutzung verantwortlich."
+    title: `6. Nutzerkonto`,
+    body: `Für Konten verarbeiten wir Name, E-Mail-Adresse, Rolle, Organisation, Anmeldedaten und Protokolle wichtiger Aktionen. Das ist nötig, um den Dienst bereitzustellen, Zugriffe zu schützen und Änderungen nachzuvollziehen (Art. 6 Abs. 1 lit. b und f DSGVO). Konten werden nur auf Einladung angelegt.`
   },
   {
-    title: "7. Dienstleister und Empfaenger",
-    body:
-      "Wir setzen Vercel für Website-Hosting und einwilligungsgebundene Web Analytics, Supabase für Authentifizierung, Datenbank und private Speicherung sowie OpenAI für Transkription und KI-gestützte Entwurfserstellung ein. Sentry zur Fehleranalyse und Upstash für technische Schutz- und Rate-Limit-Funktionen werden nur eingesetzt, soweit sie für den jeweiligen Betriebsweg aktiviert sind. Einzelheiten zu Rollen, Regionen, Unterauftragnehmern und Transfergrundlagen werden im jeweiligen AVV und der Anbieterprüfung festgelegt."
+    title: `7. Aufnahme und KI-Verarbeitung`,
+    body: `Nutzer können Gespräche aufnehmen, Audiodateien hochladen oder Text eingeben. OpenAI wandelt Audio in Text um und erstellt Entwürfe für Berichte, SIS und medizinische Dokumente. Im SIS-Gespräch kann Ton bereits während des Gesprächs an OpenAI übertragen werden, um offene Themen zu erkennen und Fragen vorzuschlagen. Alle Ergebnisse sind Entwürfe und werden von Fachpersonen geprüft. Quinn trifft keine automatisierten Entscheidungen im Sinne von Art. 22 DSGVO und stellt keine Diagnosen.`
   },
   {
-    title: "8. Drittlanduebermittlungen",
-    body:
-      "Soweit Dienstleister außerhalb der EU/des EWR eingesetzt werden oder Fernzugriffe aus Drittländern möglich sind, werden geeignete Garantien wie EU-Standardvertragsklauseln, Angemessenheitsbeschlüsse oder zusätzliche Schutzmaßnahmen geprüft und dokumentiert."
+    title: `8. Gesundheitsdaten und Einverständnis`,
+    body: `Die Inhalte können Gesundheitsdaten nach Art. 9 DSGVO enthalten. Die Einrichtung oder Praxis legt die Rechtsgrundlage fest und informiert die betroffenen Personen. Vor einer Aufnahme muss in Quinn das Einverständnis der Beteiligten bestätigt werden. Es ist freiwillig und kann gegenüber der Einrichtung oder Praxis für die Zukunft widerrufen werden.`
   },
   {
-    title: "9. Speicherdauer und Löschung",
-    body:
-      "Daten werden nur so lange gespeichert, wie dies für Vertrag, Betrieb, Nachweis, Sicherheit, Abrechnung oder gesetzliche Pflichten erforderlich ist. Das Löschkonzept umfasst Nutzerloeschung, Organisationsloeschung und fachliche Export-/Aufbewahrungsfristen je Kunde und Versorgungskontext."
+    title: `9. Empfänger`,
+    body: `Wir setzen folgende Dienstleister ein: Vercel für den Betrieb von Website und Anwendung, Supabase für Anmeldung, Datenbank und Dateispeicher, OpenAI für Transkription und KI-Entwürfe sowie Google für die Zustellung von Demo-Anfragen per E-Mail. Die Anwendung läuft bei Vercel in der Region Frankfurt, die Datenbank bei Supabase ebenfalls in Frankfurt.`
   },
   {
-    title: "10. Cookies und lokale Speicherung",
-    body:
-      "Quinn verwendet technisch notwendige Cookies und vergleichbare Speichertechnologien, insbesondere für Login-Sitzungen und Schutz geschützter Bereiche. Weitere Details stehen in den Cookie-Hinweisen."
+    title: `10. Verarbeitung außerhalb der EU`,
+    body: `Die KI-Verarbeitung durch OpenAI ist derzeit nicht auf die EU beschränkt. Inhalte können insbesondere in den USA verarbeitet werden. Auch bei Vercel, Supabase und Google sind Zugriffe aus Drittländern möglich. Grundlage der Übermittlung sind je nach Anbieter EU-Standardvertragsklauseln oder ein Angemessenheitsbeschluss (Art. 45 und 46 DSGVO). Informationen zu den Garantien erhalten Sie auf Anfrage. OpenAI verwendet Inhalte aus der Programmierschnittstelle nach eigenen Angaben standardmäßig nicht zum Training und kann sie zur Missbrauchserkennung in der Regel bis zu 30 Tage speichern.`
   },
   {
-    title: "11. Sicherheit",
-    body:
-      "Quinn nutzt technische und organisatorische Schutzmaßnahmen wie geschützte Bereiche, rollenbasierte Zugriffe, Protokollierung, getrennte Organisationsdaten und kontrollierte Speicherwege. Die konkreten TOM werden im AVV/TOM-Bereich beschrieben; für KI-Ausgaben gilt: keine Trainingsnutzung von Bewohnerdaten, fachliche Verantwortung beim Nutzer und keine medizinische Diagnose."
+    title: `11. Speicherdauer`,
+    body: `Aufnahmen aus Pflegeberatung und SIS werden spätestens sechs Monate nach der Speicherung gelöscht. In der Medizin gelten als Standard 7 Tage für Aufnahmen, 30 Tage für Transkripte und Exporte und 365 Tage für nicht freigegebene Entwürfe. Freigegebene medizinische Dokumente und die zugehörigen Transkripte sowie Berichte, Transkripte und SIS der Pflege bleiben gespeichert, bis die Einrichtung oder Praxis ihre Löschung anweist oder der Vertrag endet, soweit keine gesetzliche Pflicht entgegensteht. Technische Nachweise zur KI-Nutzung werden nach 400 Tagen gelöscht. Demo-Anfragen löschen wir, wenn sie erledigt sind und keine Geschäftsbeziehung oder gesetzliche Pflicht besteht.`
   },
   {
-    title: "12. Betroffenenrechte",
-    body:
-      "Betroffene Personen haben nach Maßgabe der DSGVO Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit, Widerspruch und Beschwerde bei einer Aufsichtsbehörde."
+    title: `12. Speicherung auf dem Gerät`,
+    body: `Für die Anmeldung verwendet Quinn notwendige Cookies. Während einer Aufnahme speichert die Anwendung eine unverschlüsselte Sicherungskopie im Browser, damit das Gespräch bei einem Absturz nicht verloren geht. Sie wird gelöscht, sobald die Aufnahme gespeichert oder verworfen ist, und nach Bestätigung beim Abmelden. Bleibt sie zurück, wird sie beim nächsten Öffnen der Anwendung nach 24 Stunden gelöscht. Beides ist für den gewünschten Dienst erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).`
   },
   {
-    title: "13. Änderungen",
-    body:
-      "Diese Datenschutzhinweise können angepasst werden, wenn sich Produkt, Dienstleister, Rechtslage oder Verarbeitungsvorgaenge aendern."
+    title: `13. Ihre Rechte`,
+    body: `Sie haben nach Maßgabe der DSGVO das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Einwilligungen können Sie jederzeit für die Zukunft widerrufen. Verarbeitungen auf Grundlage berechtigter Interessen können Sie aus Gründen Ihrer besonderen Situation widersprechen. Sie können sich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel beim Hessischen Beauftragten für Datenschutz und Informationsfreiheit.`
+  },
+  {
+    title: `14. Pflicht zur Angabe und Änderungen`,
+    body: `Pflichtangaben in Formularen und Konten sind nötig, um die Anfrage zu beantworten oder den Dienst bereitzustellen. Wir passen diese Hinweise an, wenn sich Verarbeitung, Dienstleister oder Rechtslage ändern.`
   }
 ];
 

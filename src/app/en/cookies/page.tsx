@@ -20,10 +20,10 @@ const cookieGroups = [
     legalBasis: "Required to provide the service"
   },
   {
-    name: "Security and error analysis",
-    purpose: "Detection of technical errors, abuse protection, stability and operational security.",
-    examples: "Sentry only if ENABLE_SENTRY is enabled and finally configured",
-    legalBasis: "Legitimate interest in secure operation, where permitted"
+    name: "Backup copy of running recordings",
+    purpose: "Protection against data loss if the browser crashes or is closed during a recording.",
+    examples: "Browser storage IndexedDB (quinn-recordings), unencrypted; deleted after storing, when discarded, after confirmation at sign-out, otherwise at the next opening after 24 hours",
+    legalBasis: "Required to provide the service"
   },
   {
     name: "Analytics",
@@ -82,7 +82,7 @@ export default function CookiesPage() {
               Vercel Web Analytics is loaded only after consent to the Analytics category; marketing services are not
               active.
             </p>
-            <p className="mt-6 text-sm text-muted-foreground">Last updated: July 2026</p>
+            <p className="mt-6 text-sm text-muted-foreground">Last updated: December 2026</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
