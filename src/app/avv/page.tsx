@@ -48,17 +48,17 @@ const avvSections = [
   {
     title: "6. Unterauftragsverarbeiter",
     body:
-      "Als technische Dienstleister sind nach aktuellem Produktstand insbesondere Vercel für Hosting, Supabase für Authentifizierung, Datenbank und private Speicherung sowie OpenAI für Transkription und KI-gestützte Entwürfe vorgesehen. Sentry und Upstash werden nur einbezogen, soweit sie für den vereinbarten Betriebsweg aktiviert sind. Die verbindliche Liste einschließlich Zweck, Region und Transfergrundlage wird im jeweiligen AVV geführt."
+      "Unterauftragsverarbeiter für Kundendaten sind Vercel (Betrieb der Anwendung, Region Frankfurt), Supabase (Anmeldung, Datenbank und Dateispeicher, Frankfurt) und OpenAI (Transkription und KI-Entwürfe, im SIS-Gespräch auch während des Gesprächs). Die Verarbeitung durch OpenAI ist derzeit nicht auf die EU beschränkt. Die verbindliche Liste mit Zweck, Ort und Transfergrundlage ist Teil des AVV."
   },
   {
     title: "7. Technische und organisatorische Maßnahmen",
     body:
-      "Zu den vorgesehenen Maßnahmen gehören Zugriffskontrolle, rollenbasierte Berechtigungen, Organisationsgrenzen, geschützte Speicherbereiche, Auditlogs, Transportverschlüsselung, kontrollierte Admin-Zugriffe, Backup- und Wiederherstellungsprozesse sowie Incident-Prozesse."
+      "Zu den Maßnahmen gehören Zugriffskontrolle, rollenbasierte Berechtigungen, getrennte Organisationsdaten, private Speicherbereiche, Protokollierung und Transportverschlüsselung. Der jeweils aktuelle Stand wird im AVV festgehalten, einschließlich der vereinbarten Regelung zur Datensicherung."
   },
   {
     title: "8. Löschung und Rückgabe",
     body:
-      "Nach Vertragsende werden Kundendaten nach Weisung geloescht oder in geeigneter Form bereitgestellt, soweit keine gesetzlichen Pflichten oder berechtigten Nachweiszwecke entgegenstehen. Konkrete Fristen müssen vertraglich festgelegt werden."
+      "Aufnahmen aus Pflegeberatung und SIS werden spätestens nach sechs Monaten gelöscht. Für medizinische Inhalte gelten eigene Fristen je Datenart. Nach Vertragsende werden Kundendaten nach Weisung gelöscht oder zurückgegeben, soweit keine gesetzliche Pflicht entgegensteht."
   },
   {
     title: "9. Unterstuetzung des Kunden",
@@ -78,7 +78,7 @@ const tomRows = [
   ["Weitergabekontrolle", "Kontrollierte Exporte, Auditlogs, keine oeffentlichen Audio- oder PDF-Pfade"],
   ["Eingabekontrolle", "Protokollierung von Erstellung, Bearbeitung, Freigabe, Export und Teamaktionen"],
   ["Mandantentrennung", "Organisation-ID in Datenmodell, RLS und serverseitiger Auth-Kontext"],
-  ["Verfügbarkeit", "Backup-, Restore-, Monitoring- und Incident-Prozesse werden betriebsbezogen dokumentiert und über Nachweise geprüft"],
+  ["Verfügbarkeit", "Betrieb bei Vercel und Supabase; Umfang der Datensicherung wird im AVV vereinbart"],
   ["Datenschutz by Design", "Freigabe vor Export, Entwürfe statt automatische Enddokumentation, klare Nutzerverantwortung"]
 ];
 
@@ -101,7 +101,7 @@ export default function AvvPage() {
               finale AVV muss als Vertrag mit konkreten Parteien, Unterauftragsverarbeitern und Fristen abgeschlossen
               werden.
             </p>
-            <p className="mt-6 text-sm text-muted-foreground">Stand: Juli 2026</p>
+            <p className="mt-6 text-sm text-muted-foreground">Stand: Dezember 2026</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">

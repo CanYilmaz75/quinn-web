@@ -48,17 +48,17 @@ const avvSections = [
   {
     title: "6. Sub-processors",
     body:
-      "Based on the current product setup, technical providers include Vercel for hosting, Supabase for authentication, database and private storage, and OpenAI for transcription and AI-assisted drafts. Sentry and Upstash are included only where activated for the agreed operational path. The binding list, including purpose, region and transfer basis, is maintained in the applicable DPA."
+      "Sub-processors for customer data are Vercel (operation of the application, Frankfurt region), Supabase (sign-in, database and file storage, Frankfurt) and OpenAI (transcription and AI drafts, in SIS conversations also during the conversation). Processing by OpenAI is currently not limited to the EU. The binding list with purpose, location and transfer basis forms part of the DPA."
   },
   {
     title: "7. Technical and organisational measures",
     body:
-      "The intended measures include access control, role-based permissions, organisation boundaries, protected storage areas, audit logs, transport encryption, controlled admin access, backup and recovery processes and incident processes."
+      "Measures include access control, role-based permissions, separated organisation data, private storage areas, logging and transport encryption. The current status is recorded in the DPA, including the agreed arrangements for backups."
   },
   {
     title: "8. Deletion and return",
     body:
-      "After contract end, customer data is deleted or provided in an appropriate form according to instructions, unless statutory obligations or legitimate evidence purposes prevent this. Concrete periods must be contractually defined."
+      "Care consultation and SIS recordings are deleted after six months at the latest. Separate periods per data type apply to medical content. After the contract ends, customer data is deleted or returned as instructed, unless a statutory obligation applies."
   },
   {
     title: "9. Customer support",
@@ -78,7 +78,7 @@ const tomRows = [
   ["Transfer control", "Controlled exports, audit logs, no public audio or PDF paths"],
   ["Input control", "Logging of creation, editing, approval, export and team actions"],
   ["Tenant separation", "Organisation ID in data model, RLS and server-side auth context"],
-  ["Availability", "Backup, restore, monitoring and incident processes are documented for the operating scope and reviewed through evidence"],
+  ["Availability", "Operation with Vercel and Supabase; the scope of backups is agreed in the DPA"],
   ["Privacy by design", "Approval before export, drafts instead of automatic final documentation, clear user responsibility"]
 ];
 
@@ -100,7 +100,7 @@ export default function DpaPage() {
               Overview for customers using Quinn with personal or health-related data. The final DPA must be concluded
               as a contract with concrete parties, sub-processors and periods.
             </p>
-            <p className="mt-6 text-sm text-muted-foreground">Last updated: July 2026</p>
+            <p className="mt-6 text-sm text-muted-foreground">Last updated: December 2026</p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2">
