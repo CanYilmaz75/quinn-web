@@ -67,7 +67,7 @@ const privacySections = [
   },
   {
     title: `8. Gesundheitsdaten und Einverständnis`,
-    body: `Die Inhalte können Gesundheitsdaten nach Art. 9 DSGVO enthalten. Die Einrichtung oder Praxis legt die Rechtsgrundlage fest und informiert die betroffenen Personen. Vor einer Aufnahme muss in Quinn das Einverständnis der Beteiligten bestätigt werden. Es ist freiwillig und kann gegenüber der Einrichtung oder Praxis für die Zukunft widerrufen werden.`
+    body: `Die Inhalte können Gesundheitsdaten nach Art. 9 DSGVO enthalten. Die Einrichtung oder Praxis legt die Rechtsgrundlage fest und informiert die betroffenen Personen. Vor einer Aufnahme muss in Quinn das Einverständnis der Beteiligten bestätigt werden. Es ist freiwillig und kann gegenüber der Einrichtung oder Praxis für die Zukunft widerrufen werden. Sie kann Aufnahmen und Transkripte dann in Quinn löschen; geprüfte Dokumentation kann aus rechtlichen Gründen erhalten bleiben.`
   },
   {
     title: `9. Empfänger`,
